@@ -651,7 +651,7 @@ function Export-SqlData {
 		}
 		catch {
 			if ($PSCmdlet.ParameterSetName -in $ServerInstanceParameterSets) {
-				if (Test-Path -Path variable:\SqlConnection) {
+				if (Test-Path -Path Variable:\SqlConnection) {
 					$SqlConnection.Dispose()
 				}
 			}
@@ -1021,7 +1021,7 @@ function Import-SqlData {
 		}
 		catch {
 			if ($PSCmdlet.ParameterSetName -in $ServerInstanceParameterSets) {
-				if (Test-Path -Path variable:\SqlConnection) {
+				if (Test-Path -Path Variable:\SqlConnection) {
 					$SqlConnection.Dispose()
 				}
 			}
@@ -1400,7 +1400,7 @@ function Merge-SqlData {
 		}
 		catch {
 			if ($PSCmdlet.ParameterSetName -in $ServerInstanceParameterSets) {
-				if (Test-Path -Path variable:\SqlConnection) {
+				if (Test-Path -Path Variable:\SqlConnection) {
 					$SqlConnection.Dispose()
 				}
 			}

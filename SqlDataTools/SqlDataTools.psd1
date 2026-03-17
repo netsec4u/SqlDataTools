@@ -4,7 +4,7 @@
 RootModule = 'SqlDataTools'
 
 # Version number of this module.
-ModuleVersion = '2.1.10.0'
+ModuleVersion = '2.1.10.1'
 
 # Supported PSEditions
 CompatiblePSEditions = @('Core')
@@ -104,13 +104,13 @@ PrivateData = @{
 	PSData = @{
 
 		# Tags applied to this module. These help with module discovery in online galleries.
-		Tags = @('Glucommander')
+		Tags = @('Import', 'Export', 'Test', 'Merge', 'SQL', 'Data')
 
 		# A URL to the license for this module.
-		# LicenseUri = ''
+		LicenseUri = 'https://raw.githubusercontent.com/netsec4u/SqlDataTools/main/LICENSE'
 
 		# A URL to the main website for this project.
-		# ProjectUri = ''
+		ProjectUri = 'https://github.com/netsec4u/SqlDataTools'
 
 		# A URL to an icon representing this module.
 		# IconUri = ''
@@ -130,7 +130,7 @@ PrivateData = @{
 } # End of PrivateData hashtable
 
 # HelpInfo URI of this module
-# HelpInfoURI = ''
+HelpInfoURI = 'https://github.com/netsec4u/SqlDataTools/blob/main/docs/SqlDataTools.md'
 
 # Default prefix for commands exported from this module. Override the default prefix using Import-Module -Prefix.
 # DefaultCommandPrefix = ''
