@@ -1,10 +1,10 @@
 ﻿---
 document type: cmdlet
 external help file: SqlDataTools-Help.xml
-HelpUri: ''
+HelpUri: https://github.com/netsec4u/SqlDataTools/blob/main/docs/Get-SqlDataTemplate.md
 Locale: en-US
 Module Name: SqlDataTools
-ms.date: 10/29/2025
+ms.date: 05/08/2026
 PlatyPS schema version: 2024-05-01
 title: Get-SqlDataTemplate
 ---
@@ -107,6 +107,4 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 ## NOTES
 
 ## RELATED LINKS
-
-None.
 

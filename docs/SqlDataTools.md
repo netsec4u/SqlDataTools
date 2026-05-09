@@ -1,11 +1,11 @@
 ﻿---
 document type: module
 Help Version: 1.0.0.0
-HelpInfoUri:
+HelpInfoUri: https://netsec4u.github.io/Help/SqlDataTools/
 Locale: en-US
 Module Guid: 47c94d06-29cf-4416-80d5-188436612d50
 Module Name: SqlDataTools
-ms.date: 10/29/2025
+ms.date: 05/08/2026
 PlatyPS schema version: 2024-05-01
 title: SqlDataTools Module
 ---

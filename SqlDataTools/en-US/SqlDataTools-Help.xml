@@ -406,7 +406,7 @@ Export-SqlData -DataTemplateName 'DetailedSqlDataExport' -SqlConnection $SqlConn
     <command:relatedLinks>
       <maml:navigationLink>
         <maml:linkText>Online Version</maml:linkText>
-        <command:uri />
+        <command:uri>https://github.com/netsec4u/SqlDataTools/blob/main/docs/Export-SqlData.md</command:uri>
       </maml:navigationLink>
     </command:relatedLinks>
   </command:command>
@@ -488,7 +488,7 @@ Export-SqlData -DataTemplateName 'DetailedSqlDataExport' -SqlConnection $SqlConn
     <command:relatedLinks>
       <maml:navigationLink>
         <maml:linkText>Online Version</maml:linkText>
-        <command:uri />
+        <command:uri>https://github.com/netsec4u/SqlDataTools/blob/main/docs/Get-SqlDataTemplate.md</command:uri>
       </maml:navigationLink>
     </command:relatedLinks>
   </command:command>
@@ -940,7 +940,7 @@ Import-SqlData -Path 'C:\Data\ImportFile.csv' -SqlConnection $SqlConnection -Tab
     <command:relatedLinks>
       <maml:navigationLink>
         <maml:linkText>Online Version</maml:linkText>
-        <command:uri />
+        <command:uri>https://github.com/netsec4u/SqlDataTools/blob/main/docs/Import-SqlData.md</command:uri>
       </maml:navigationLink>
     </command:relatedLinks>
   </command:command>
@@ -1239,7 +1239,7 @@ Merge-SqlData -DataTemplateName 'ImportFromCsv' -Path 'C:\Data\ImportData.csv' -
     <command:relatedLinks>
       <maml:navigationLink>
         <maml:linkText>Online Version</maml:linkText>
-        <command:uri />
+        <command:uri>https://github.com/netsec4u/SqlDataTools/blob/main/docs/Merge-SqlData.md</command:uri>
       </maml:navigationLink>
     </command:relatedLinks>
   </command:command>
@@ -1377,7 +1377,7 @@ Merge-SqlData -DataTemplateName 'ImportFromCsv' -Path 'C:\Data\ImportData.csv' -
     <command:relatedLinks>
       <maml:navigationLink>
         <maml:linkText>Online Version</maml:linkText>
-        <command:uri />
+        <command:uri>https://github.com/netsec4u/SqlDataTools/blob/main/docs/Test-SqlData.md</command:uri>
       </maml:navigationLink>
     </command:relatedLinks>
   </command:command>
@@ -1459,7 +1459,7 @@ Merge-SqlData -DataTemplateName 'ImportFromCsv' -Path 'C:\Data\ImportData.csv' -
     <command:relatedLinks>
       <maml:navigationLink>
         <maml:linkText>Online Version</maml:linkText>
-        <command:uri />
+        <command:uri>https://github.com/netsec4u/SqlDataTools/blob/main/docs/Use-TemplateRepository.md</command:uri>
       </maml:navigationLink>
     </command:relatedLinks>
   </command:command>

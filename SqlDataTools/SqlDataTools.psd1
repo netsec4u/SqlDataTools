@@ -4,7 +4,7 @@
 RootModule = 'SqlDataTools'
 
 # Version number of this module.
-ModuleVersion = '2.1.10.1'
+ModuleVersion = '2.1.10.2'
 
 # Supported PSEditions
 CompatiblePSEditions = @('Core')
@@ -130,7 +130,7 @@ PrivateData = @{
 } # End of PrivateData hashtable
 
 # HelpInfo URI of this module
-HelpInfoURI = 'https://github.com/netsec4u/SqlDataTools/blob/main/docs/SqlDataTools.md'
+HelpInfoURI = 'https://netsec4u.github.io/Help/SqlDataTools/'
 
 # Default prefix for commands exported from this module. Override the default prefix using Import-Module -Prefix.
 # DefaultCommandPrefix = ''
