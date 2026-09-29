@@ -18,6 +18,10 @@ Module contains functions to import and export data from SQL Server.
 
 ## SqlDataTools
 
+### [ConvertTo-DataTable](ConvertTo-DataTable.md)
+
+Converts an array of objects into a System.Data.DataTable.
+
 ### [Export-SqlData](Export-SqlData.md)
 
 Exports data from a SQL Server table to a delimited file.

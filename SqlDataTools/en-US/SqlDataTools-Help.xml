@@ -2,6 +2,87 @@
 <helpItems xmlns:maml="http://schemas.microsoft.com/maml/2004/10" xmlns:command="http://schemas.microsoft.com/maml/dev/command/2004/10" xmlns:dev="http://schemas.microsoft.com/maml/dev/2004/10" schema="maml" xmlns="http://msh">
   <command:command>
     <command:details>
+      <command:name>ConvertTo-DataTable</command:name>
+      <maml:description>
+        <maml:para>Converts an array of objects into a System.Data.DataTable.</maml:para>
+      </maml:description>
+      <command:verb>ConvertTo</command:verb>
+      <command:noun>DataTable</command:noun>
+    </command:details>
+    <maml:description>
+      <maml:para>Converts an array of objects into a System.Data.DataTable.</maml:para>
+    </maml:description>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>ConvertTo-DataTable
+</maml:name>
+        <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="0" aliases="none">
+          <maml:name>InputObject</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">psobject[]</command:parameterValue>
+          <dev:type>
+            <maml:name>System.Management.Automation.PSObject[]</maml:name>
+          </dev:type>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="true (ByValue, ByPropertyName)" position="0" aliases="none">
+        <maml:name>InputObject</maml:name>
+        <maml:description>
+          <maml:para>Input object to convert to a DataTable.</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.Management.Automation.PSObject[]</command:parameterValue>
+        <dev:type>
+          <maml:name>System.Management.Automation.PSObject[]</maml:name>
+        </dev:type>
+      </command:parameter>
+    </command:parameters>
+    <command:inputTypes>
+      <command:inputType>
+        <dev:type>
+          <maml:name>System.Management.Automation.PSObject[]</maml:name>
+        </dev:type>
+        <maml:description>
+          <maml:para />
+        </maml:description>
+      </command:inputType>
+    </command:inputTypes>
+    <command:returnValues>
+      <command:returnValue>
+        <dev:type>
+          <maml:name>System.Data.DataTable</maml:name>
+        </dev:type>
+        <maml:description>
+          <maml:para />
+        </maml:description>
+      </command:returnValue>
+    </command:returnValues>
+    <maml:alertSet>
+      <maml:alert>
+        <maml:para />
+      </maml:alert>
+    </maml:alertSet>
+    <command:examples>
+      <command:example>
+        <maml:title>--------- Example 1 ---------</maml:title>
+        <maml:introduction>
+        </maml:introduction>
+        <dev:code>$MyObject | ConvertTo-DataTable</dev:code>
+        <dev:remarks>
+          <maml:para>Converts the array of objects in `$MyObject` into a System.Data.DataTable.</maml:para>
+        </dev:remarks>
+      </command:example>
+    </command:examples>
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>Online Version</maml:linkText>
+        <maml:uri>https://github.com/netsec4u/SqlDataTools/blob/main/docs/ConvertTo-DataTable.md</maml:uri>
+      </maml:navigationLink>
+    </command:relatedLinks>
+  </command:command>
+  <command:command>
+    <command:details>
       <command:name>Export-SqlData</command:name>
       <maml:description>
         <maml:para>Exports data from a SQL Server table to a delimited file.</maml:para>
@@ -16,272 +97,299 @@
       <command:syntaxItem>
         <maml:name>Export-SqlData
 </maml:name>
-        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
-          <maml:name>Confirm</maml:name>
-          <maml:description>
-            <maml:para>Prompts you for confirmation before running the cmdlet.</maml:para>
-          </maml:description>
-          <command:parameterValue required="false" variableLength="true">System.Management.Automation.SwitchParameter</command:parameterValue>
-        </command:parameter>
-        <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
-          <maml:name>DatabaseName</maml:name>
-          <maml:description>
-            <maml:para>Specifies the database name to connect to.</maml:para>
-          </maml:description>
-          <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
-        </command:parameter>
-        <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
+        <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
           <maml:name>DataTemplateName</maml:name>
-          <maml:description>
-            <maml:para>Specifies the data template to use for exporting data.</maml:para>
-          </maml:description>
-          <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
         </command:parameter>
-        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
-          <maml:name>Delimiter</maml:name>
-          <maml:description>
-            <maml:para>Specifies the delimiter character for the output delimited file.</maml:para>
-          </maml:description>
-          <command:parameterValue required="false" variableLength="true">System.Char</command:parameterValue>
-        </command:parameter>
-        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
-          <maml:name>Encoding</maml:name>
-          <maml:description>
-            <maml:para>Specifies the encoding for the output delimited file.</maml:para>
-          </maml:description>
-          <command:parameterValue required="false" variableLength="true">Encoding</command:parameterValue>
-        </command:parameter>
-        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
-          <maml:name>Force</maml:name>
-          <maml:description>
-            <maml:para>Specifies to overwrite the output file if it already exists.</maml:para>
-          </maml:description>
-          <command:parameterValue required="false" variableLength="true">System.Management.Automation.SwitchParameter</command:parameterValue>
-        </command:parameter>
-        <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
+        <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
           <maml:name>Path</maml:name>
-          <maml:description>
-            <maml:para>Specifies the path to the output delimited file.</maml:para>
-          </maml:description>
-          <command:parameterValue required="true" variableLength="true">System.IO.FileInfo</command:parameterValue>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">FileInfo</command:parameterValue>
+          <dev:type>
+            <maml:name>System.IO.FileInfo</maml:name>
+          </dev:type>
         </command:parameter>
-        <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
+        <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="SqlServer">
           <maml:name>ServerInstance</maml:name>
-          <maml:description>
-            <maml:para>Specifies the SQL Server instance to connect to.</maml:para>
-          </maml:description>
-          <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
         </command:parameter>
-        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
-          <maml:name>WhatIf</maml:name>
-          <maml:description>
-            <maml:para>Runs the command in a mode that only reports what would happen without performing the actions.</maml:para>
-          </maml:description>
-          <command:parameterValue required="false" variableLength="true">System.Management.Automation.SwitchParameter</command:parameterValue>
-        </command:parameter>
-      </command:syntaxItem>
-      <command:syntaxItem>
-        <maml:name>Export-SqlData
-</maml:name>
-        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
-          <maml:name>Confirm</maml:name>
-          <maml:description>
-            <maml:para>Prompts you for confirmation before running the cmdlet.</maml:para>
-          </maml:description>
-          <command:parameterValue required="false" variableLength="true">System.Management.Automation.SwitchParameter</command:parameterValue>
-        </command:parameter>
-        <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
-          <maml:name>DataTemplateName</maml:name>
-          <maml:description>
-            <maml:para>Specifies the data template to use for exporting data.</maml:para>
-          </maml:description>
-          <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
-        </command:parameter>
-        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
-          <maml:name>Delimiter</maml:name>
-          <maml:description>
-            <maml:para>Specifies the delimiter character for the output delimited file.</maml:para>
-          </maml:description>
-          <command:parameterValue required="false" variableLength="true">System.Char</command:parameterValue>
-        </command:parameter>
-        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
-          <maml:name>Encoding</maml:name>
-          <maml:description>
-            <maml:para>Specifies the encoding for the output delimited file.</maml:para>
-          </maml:description>
-          <command:parameterValue required="false" variableLength="true">Encoding</command:parameterValue>
-        </command:parameter>
-        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
-          <maml:name>Force</maml:name>
-          <maml:description>
-            <maml:para>Specifies to overwrite the output file if it already exists.</maml:para>
-          </maml:description>
-          <command:parameterValue required="false" variableLength="true">System.Management.Automation.SwitchParameter</command:parameterValue>
-        </command:parameter>
-        <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
-          <maml:name>Path</maml:name>
-          <maml:description>
-            <maml:para>Specifies the path to the output delimited file.</maml:para>
-          </maml:description>
-          <command:parameterValue required="true" variableLength="true">System.IO.FileInfo</command:parameterValue>
-        </command:parameter>
-        <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
-          <maml:name>SqlConnection</maml:name>
-          <maml:description>
-            <maml:para>Specifies an existing SQL connection to use.</maml:para>
-          </maml:description>
-          <command:parameterValue required="true" variableLength="true">Microsoft.Data.SqlClient.SqlConnection</command:parameterValue>
-        </command:parameter>
-        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
-          <maml:name>WhatIf</maml:name>
-          <maml:description>
-            <maml:para>Runs the command in a mode that only reports what would happen without performing the actions.</maml:para>
-          </maml:description>
-          <command:parameterValue required="false" variableLength="true">System.Management.Automation.SwitchParameter</command:parameterValue>
-        </command:parameter>
-      </command:syntaxItem>
-      <command:syntaxItem>
-        <maml:name>Export-SqlData
-</maml:name>
-        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
-          <maml:name>Confirm</maml:name>
-          <maml:description>
-            <maml:para>Prompts you for confirmation before running the cmdlet.</maml:para>
-          </maml:description>
-          <command:parameterValue required="false" variableLength="true">System.Management.Automation.SwitchParameter</command:parameterValue>
-        </command:parameter>
-        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
-          <maml:name>Delimiter</maml:name>
-          <maml:description>
-            <maml:para>Specifies the delimiter character for the output delimited file.</maml:para>
-          </maml:description>
-          <command:parameterValue required="false" variableLength="true">System.Char</command:parameterValue>
-        </command:parameter>
-        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
-          <maml:name>Encoding</maml:name>
-          <maml:description>
-            <maml:para>Specifies the encoding for the output delimited file.</maml:para>
-          </maml:description>
-          <command:parameterValue required="false" variableLength="true">Encoding</command:parameterValue>
-        </command:parameter>
-        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
-          <maml:name>Force</maml:name>
-          <maml:description>
-            <maml:para>Specifies to overwrite the output file if it already exists.</maml:para>
-          </maml:description>
-          <command:parameterValue required="false" variableLength="true">System.Management.Automation.SwitchParameter</command:parameterValue>
-        </command:parameter>
-        <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
-          <maml:name>Path</maml:name>
-          <maml:description>
-            <maml:para>Specifies the path to the output delimited file.</maml:para>
-          </maml:description>
-          <command:parameterValue required="true" variableLength="true">System.IO.FileInfo</command:parameterValue>
-        </command:parameter>
-        <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
-          <maml:name>SqlConnection</maml:name>
-          <maml:description>
-            <maml:para>Specifies an existing SQL connection to use.</maml:para>
-          </maml:description>
-          <command:parameterValue required="true" variableLength="true">Microsoft.Data.SqlClient.SqlConnection</command:parameterValue>
-        </command:parameter>
-        <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
-          <maml:name>TableName</maml:name>
-          <maml:description>
-            <maml:para>Specifies the name of the table to export data from.</maml:para>
-          </maml:description>
-          <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
-        </command:parameter>
-        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
-          <maml:name>WhatIf</maml:name>
-          <maml:description>
-            <maml:para>Runs the command in a mode that only reports what would happen without performing the actions.</maml:para>
-          </maml:description>
-          <command:parameterValue required="false" variableLength="true">System.Management.Automation.SwitchParameter</command:parameterValue>
-        </command:parameter>
-      </command:syntaxItem>
-      <command:syntaxItem>
-        <maml:name>Export-SqlData
-</maml:name>
-        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
-          <maml:name>Confirm</maml:name>
-          <maml:description>
-            <maml:para>Prompts you for confirmation before running the cmdlet.</maml:para>
-          </maml:description>
-          <command:parameterValue required="false" variableLength="true">System.Management.Automation.SwitchParameter</command:parameterValue>
-        </command:parameter>
-        <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
+        <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="Database">
           <maml:name>DatabaseName</maml:name>
-          <maml:description>
-            <maml:para>Specifies the database name to connect to.</maml:para>
-          </maml:description>
-          <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
         </command:parameter>
-        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
-          <maml:name>Delimiter</maml:name>
-          <maml:description>
-            <maml:para>Specifies the delimiter character for the output delimited file.</maml:para>
-          </maml:description>
-          <command:parameterValue required="false" variableLength="true">System.Char</command:parameterValue>
-        </command:parameter>
-        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
           <maml:name>Encoding</maml:name>
-          <maml:description>
-            <maml:para>Specifies the encoding for the output delimited file.</maml:para>
-          </maml:description>
-          <command:parameterValue required="false" variableLength="true">Encoding</command:parameterValue>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">Encoding</command:parameterValue>
+          <dev:type>
+            <maml:name>Encoding</maml:name>
+          </dev:type>
         </command:parameter>
-        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
+          <maml:name>Delimiter</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">char</command:parameterValue>
+          <dev:type>
+            <maml:name>System.Char</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
           <maml:name>Force</maml:name>
-          <maml:description>
-            <maml:para>Specifies to overwrite the output file if it already exists.</maml:para>
-          </maml:description>
-          <command:parameterValue required="false" variableLength="true">System.Management.Automation.SwitchParameter</command:parameterValue>
+          <maml:description />
+          <dev:type>
+            <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+          </dev:type>
         </command:parameter>
-        <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
-          <maml:name>Path</maml:name>
-          <maml:description>
-            <maml:para>Specifies the path to the output delimited file.</maml:para>
-          </maml:description>
-          <command:parameterValue required="true" variableLength="true">System.IO.FileInfo</command:parameterValue>
-        </command:parameter>
-        <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
-          <maml:name>ServerInstance</maml:name>
-          <maml:description>
-            <maml:para>Specifies the SQL Server instance to connect to.</maml:para>
-          </maml:description>
-          <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
-        </command:parameter>
-        <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
-          <maml:name>TableName</maml:name>
-          <maml:description>
-            <maml:para>Specifies the name of the table to export data from.</maml:para>
-          </maml:description>
-          <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
-        </command:parameter>
-        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
           <maml:name>WhatIf</maml:name>
-          <maml:description>
-            <maml:para>Runs the command in a mode that only reports what would happen without performing the actions.</maml:para>
-          </maml:description>
-          <command:parameterValue required="false" variableLength="true">System.Management.Automation.SwitchParameter</command:parameterValue>
+          <maml:description />
+          <dev:type>
+            <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
+          <maml:name>Confirm</maml:name>
+          <maml:description />
+          <dev:type>
+            <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+          </dev:type>
+        </command:parameter>
+      </command:syntaxItem>
+      <command:syntaxItem>
+        <maml:name>Export-SqlData
+</maml:name>
+        <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
+          <maml:name>DataTemplateName</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
+          <maml:name>Path</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">FileInfo</command:parameterValue>
+          <dev:type>
+            <maml:name>System.IO.FileInfo</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
+          <maml:name>SqlConnection</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">SqlConnection</command:parameterValue>
+          <dev:type>
+            <maml:name>Microsoft.Data.SqlClient.SqlConnection</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
+          <maml:name>Encoding</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">Encoding</command:parameterValue>
+          <dev:type>
+            <maml:name>Encoding</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
+          <maml:name>Delimiter</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">char</command:parameterValue>
+          <dev:type>
+            <maml:name>System.Char</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
+          <maml:name>Force</maml:name>
+          <maml:description />
+          <dev:type>
+            <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
+          <maml:name>WhatIf</maml:name>
+          <maml:description />
+          <dev:type>
+            <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
+          <maml:name>Confirm</maml:name>
+          <maml:description />
+          <dev:type>
+            <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+          </dev:type>
+        </command:parameter>
+      </command:syntaxItem>
+      <command:syntaxItem>
+        <maml:name>Export-SqlData
+</maml:name>
+        <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
+          <maml:name>TableName</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
+          <maml:name>Path</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">FileInfo</command:parameterValue>
+          <dev:type>
+            <maml:name>System.IO.FileInfo</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
+          <maml:name>SqlConnection</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">SqlConnection</command:parameterValue>
+          <dev:type>
+            <maml:name>Microsoft.Data.SqlClient.SqlConnection</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
+          <maml:name>Encoding</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">Encoding</command:parameterValue>
+          <dev:type>
+            <maml:name>Encoding</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
+          <maml:name>Delimiter</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">char</command:parameterValue>
+          <dev:type>
+            <maml:name>System.Char</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
+          <maml:name>Force</maml:name>
+          <maml:description />
+          <dev:type>
+            <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
+          <maml:name>WhatIf</maml:name>
+          <maml:description />
+          <dev:type>
+            <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
+          <maml:name>Confirm</maml:name>
+          <maml:description />
+          <dev:type>
+            <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+          </dev:type>
+        </command:parameter>
+      </command:syntaxItem>
+      <command:syntaxItem>
+        <maml:name>Export-SqlData
+</maml:name>
+        <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
+          <maml:name>TableName</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
+          <maml:name>Path</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">FileInfo</command:parameterValue>
+          <dev:type>
+            <maml:name>System.IO.FileInfo</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="SqlServer">
+          <maml:name>ServerInstance</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="Database">
+          <maml:name>DatabaseName</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
+          <maml:name>Encoding</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">Encoding</command:parameterValue>
+          <dev:type>
+            <maml:name>Encoding</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
+          <maml:name>Delimiter</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">char</command:parameterValue>
+          <dev:type>
+            <maml:name>System.Char</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
+          <maml:name>Force</maml:name>
+          <maml:description />
+          <dev:type>
+            <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
+          <maml:name>WhatIf</maml:name>
+          <maml:description />
+          <dev:type>
+            <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
+          <maml:name>Confirm</maml:name>
+          <maml:description />
+          <dev:type>
+            <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+          </dev:type>
         </command:parameter>
       </command:syntaxItem>
     </command:syntax>
     <command:parameters>
-      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="cf">
         <maml:name>Confirm</maml:name>
         <maml:description>
           <maml:para>Prompts you for confirmation before running the cmdlet.</maml:para>
         </maml:description>
-        <command:parameterValue required="false" variableLength="true">System.Management.Automation.SwitchParameter</command:parameterValue>
+        <dev:type>
+          <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+        </dev:type>
       </command:parameter>
-      <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
+      <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="Database">
         <maml:name>DatabaseName</maml:name>
         <maml:description>
           <maml:para>Specifies the database name to connect to.</maml:para>
         </maml:description>
         <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
       </command:parameter>
       <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
         <maml:name>DataTemplateName</maml:name>
@@ -289,27 +397,38 @@
           <maml:para>Specifies the data template to use for exporting data.</maml:para>
         </maml:description>
         <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
       </command:parameter>
       <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
         <maml:name>Delimiter</maml:name>
         <maml:description>
           <maml:para>Specifies the delimiter character for the output delimited file.</maml:para>
         </maml:description>
-        <command:parameterValue required="false" variableLength="true">System.Char</command:parameterValue>
+        <command:parameterValue required="true" variableLength="true">System.Char</command:parameterValue>
+        <dev:type>
+          <maml:name>System.Char</maml:name>
+        </dev:type>
       </command:parameter>
       <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
         <maml:name>Encoding</maml:name>
         <maml:description>
           <maml:para>Specifies the encoding for the output delimited file.</maml:para>
         </maml:description>
-        <command:parameterValue required="false" variableLength="true">Encoding</command:parameterValue>
+        <command:parameterValue required="true" variableLength="true">Encoding</command:parameterValue>
+        <dev:type>
+          <maml:name>Encoding</maml:name>
+        </dev:type>
       </command:parameter>
       <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
         <maml:name>Force</maml:name>
         <maml:description>
           <maml:para>Specifies to overwrite the output file if it already exists.</maml:para>
         </maml:description>
-        <command:parameterValue required="false" variableLength="true">System.Management.Automation.SwitchParameter</command:parameterValue>
+        <dev:type>
+          <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+        </dev:type>
       </command:parameter>
       <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
         <maml:name>Path</maml:name>
@@ -317,13 +436,19 @@
           <maml:para>Specifies the path to the output delimited file.</maml:para>
         </maml:description>
         <command:parameterValue required="true" variableLength="true">System.IO.FileInfo</command:parameterValue>
+        <dev:type>
+          <maml:name>System.IO.FileInfo</maml:name>
+        </dev:type>
       </command:parameter>
-      <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
+      <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="SqlServer">
         <maml:name>ServerInstance</maml:name>
         <maml:description>
           <maml:para>Specifies the SQL Server instance to connect to.</maml:para>
         </maml:description>
         <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
       </command:parameter>
       <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
         <maml:name>SqlConnection</maml:name>
@@ -331,6 +456,9 @@
           <maml:para>Specifies an existing SQL connection to use.</maml:para>
         </maml:description>
         <command:parameterValue required="true" variableLength="true">Microsoft.Data.SqlClient.SqlConnection</command:parameterValue>
+        <dev:type>
+          <maml:name>Microsoft.Data.SqlClient.SqlConnection</maml:name>
+        </dev:type>
       </command:parameter>
       <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
         <maml:name>TableName</maml:name>
@@ -338,20 +466,25 @@
           <maml:para>Specifies the name of the table to export data from.</maml:para>
         </maml:description>
         <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
       </command:parameter>
-      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="wi">
         <maml:name>WhatIf</maml:name>
         <maml:description>
           <maml:para>Runs the command in a mode that only reports what would happen without performing the actions.</maml:para>
         </maml:description>
-        <command:parameterValue required="false" variableLength="true">System.Management.Automation.SwitchParameter</command:parameterValue>
+        <dev:type>
+          <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+        </dev:type>
       </command:parameter>
     </command:parameters>
     <command:inputTypes />
     <command:returnValues>
       <command:returnValue>
         <dev:type>
-          <dev:name>System.Void</dev:name>
+          <maml:name>System.Void</maml:name>
         </dev:type>
         <maml:description>
           <maml:para>No output.</maml:para>
@@ -406,7 +539,7 @@ Export-SqlData -DataTemplateName 'DetailedSqlDataExport' -SqlConnection $SqlConn
     <command:relatedLinks>
       <maml:navigationLink>
         <maml:linkText>Online Version</maml:linkText>
-        <command:uri>https://github.com/netsec4u/SqlDataTools/blob/main/docs/Export-SqlData.md</command:uri>
+        <maml:uri>https://github.com/netsec4u/SqlDataTools/blob/main/docs/Export-SqlData.md</maml:uri>
       </maml:navigationLink>
     </command:relatedLinks>
   </command:command>
@@ -426,19 +559,21 @@ Export-SqlData -DataTemplateName 'DetailedSqlDataExport' -SqlConnection $SqlConn
       <command:syntaxItem>
         <maml:name>Get-SqlDataTemplate
 </maml:name>
-        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="1" aliases="none">
-          <maml:name>DataTemplateName</maml:name>
-          <maml:description>
-            <maml:para>The name of the data template to get.</maml:para>
-          </maml:description>
-          <command:parameterValue required="false" variableLength="true">System.String</command:parameterValue>
-        </command:parameter>
         <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="0" aliases="none">
           <maml:name>Mode</maml:name>
-          <maml:description>
-            <maml:para>The mode of the data template to get (Import, Export, or Merge).</maml:para>
-          </maml:description>
-          <command:parameterValue required="false" variableLength="true">Mode</command:parameterValue>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">Mode</command:parameterValue>
+          <dev:type>
+            <maml:name>Mode</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="1" aliases="none">
+          <maml:name>DataTemplateName</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
         </command:parameter>
       </command:syntaxItem>
     </command:syntax>
@@ -448,21 +583,27 @@ Export-SqlData -DataTemplateName 'DetailedSqlDataExport' -SqlConnection $SqlConn
         <maml:description>
           <maml:para>The name of the data template to get.</maml:para>
         </maml:description>
-        <command:parameterValue required="false" variableLength="true">System.String</command:parameterValue>
+        <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
       </command:parameter>
       <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="0" aliases="none">
         <maml:name>Mode</maml:name>
         <maml:description>
           <maml:para>The mode of the data template to get (Import, Export, or Merge).</maml:para>
         </maml:description>
-        <command:parameterValue required="false" variableLength="true">Mode</command:parameterValue>
+        <command:parameterValue required="true" variableLength="true">Mode</command:parameterValue>
+        <dev:type>
+          <maml:name>Mode</maml:name>
+        </dev:type>
       </command:parameter>
     </command:parameters>
     <command:inputTypes />
     <command:returnValues>
       <command:returnValue>
         <dev:type>
-          <dev:name>SqlDataTools.SqlDataTemplate</dev:name>
+          <maml:name>SqlDataTools.SqlDataTemplate</maml:name>
         </dev:type>
         <maml:description>
           <maml:para />
@@ -488,7 +629,7 @@ Export-SqlData -DataTemplateName 'DetailedSqlDataExport' -SqlConnection $SqlConn
     <command:relatedLinks>
       <maml:navigationLink>
         <maml:linkText>Online Version</maml:linkText>
-        <command:uri>https://github.com/netsec4u/SqlDataTools/blob/main/docs/Get-SqlDataTemplate.md</command:uri>
+        <maml:uri>https://github.com/netsec4u/SqlDataTools/blob/main/docs/Get-SqlDataTemplate.md</maml:uri>
       </maml:navigationLink>
     </command:relatedLinks>
   </command:command>
@@ -508,283 +649,307 @@ Export-SqlData -DataTemplateName 'DetailedSqlDataExport' -SqlConnection $SqlConn
       <command:syntaxItem>
         <maml:name>Import-SqlData
 </maml:name>
-        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
-          <maml:name>Confirm</maml:name>
-          <maml:description>
-            <maml:para>Prompts you for confirmation before running the cmdlet.</maml:para>
-          </maml:description>
-          <command:parameterValue required="false" variableLength="true">System.Management.Automation.SwitchParameter</command:parameterValue>
-        </command:parameter>
-        <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
-          <maml:name>DatabaseName</maml:name>
-          <maml:description>
-            <maml:para>The database name to connect to.</maml:para>
-          </maml:description>
-          <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
-        </command:parameter>
-        <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
+        <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
           <maml:name>DataTemplateName</maml:name>
-          <maml:description>
-            <maml:para>The name of the configuration template to use for the import operation.</maml:para>
-          </maml:description>
-          <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
         </command:parameter>
-        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
-          <maml:name>Delimiter</maml:name>
-          <maml:description>
-            <maml:para>The delimiter character used in the delimited file.</maml:para>
-          </maml:description>
-          <command:parameterValue required="false" variableLength="true">System.Char</command:parameterValue>
-        </command:parameter>
-        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
-          <maml:name>Encoding</maml:name>
-          <maml:description>
-            <maml:para>The file encoding of the delimited file.</maml:para>
-          </maml:description>
-          <command:parameterValue required="false" variableLength="true">Encoding</command:parameterValue>
-        </command:parameter>
-        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
-          <maml:name>IgnoreQuotes</maml:name>
-          <maml:description>
-            <maml:para>Indicates whether to ignore quotes in the delimited file.</maml:para>
-          </maml:description>
-          <command:parameterValue required="false" variableLength="true">System.Management.Automation.SwitchParameter</command:parameterValue>
-        </command:parameter>
-        <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
+        <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
           <maml:name>Path</maml:name>
-          <maml:description>
-            <maml:para>The path to the delimited file to import.</maml:para>
-          </maml:description>
-          <command:parameterValue required="true" variableLength="true">System.IO.FileInfo</command:parameterValue>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">FileInfo</command:parameterValue>
+          <dev:type>
+            <maml:name>System.IO.FileInfo</maml:name>
+          </dev:type>
         </command:parameter>
-        <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
+        <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="SqlServer">
           <maml:name>ServerInstance</maml:name>
-          <maml:description>
-            <maml:para>The SQL Server instance to connect to.</maml:para>
-          </maml:description>
-          <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
         </command:parameter>
-        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
-          <maml:name>SkipValidation</maml:name>
-          <maml:description>
-            <maml:para>Indicates whether to skip data validation when importing data.</maml:para>
-          </maml:description>
-          <command:parameterValue required="false" variableLength="true">System.Management.Automation.SwitchParameter</command:parameterValue>
-        </command:parameter>
-        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
-          <maml:name>WhatIf</maml:name>
-          <maml:description>
-            <maml:para>Runs the command in a mode that only reports what would happen without performing the actions.</maml:para>
-          </maml:description>
-          <command:parameterValue required="false" variableLength="true">System.Management.Automation.SwitchParameter</command:parameterValue>
-        </command:parameter>
-      </command:syntaxItem>
-      <command:syntaxItem>
-        <maml:name>Import-SqlData
-</maml:name>
-        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
-          <maml:name>Confirm</maml:name>
-          <maml:description>
-            <maml:para>Prompts you for confirmation before running the cmdlet.</maml:para>
-          </maml:description>
-          <command:parameterValue required="false" variableLength="true">System.Management.Automation.SwitchParameter</command:parameterValue>
-        </command:parameter>
-        <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
-          <maml:name>DataTemplateName</maml:name>
-          <maml:description>
-            <maml:para>The name of the configuration template to use for the import operation.</maml:para>
-          </maml:description>
-          <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
-        </command:parameter>
-        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
-          <maml:name>Delimiter</maml:name>
-          <maml:description>
-            <maml:para>The delimiter character used in the delimited file.</maml:para>
-          </maml:description>
-          <command:parameterValue required="false" variableLength="true">System.Char</command:parameterValue>
-        </command:parameter>
-        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
-          <maml:name>Encoding</maml:name>
-          <maml:description>
-            <maml:para>The file encoding of the delimited file.</maml:para>
-          </maml:description>
-          <command:parameterValue required="false" variableLength="true">Encoding</command:parameterValue>
-        </command:parameter>
-        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
-          <maml:name>IgnoreQuotes</maml:name>
-          <maml:description>
-            <maml:para>Indicates whether to ignore quotes in the delimited file.</maml:para>
-          </maml:description>
-          <command:parameterValue required="false" variableLength="true">System.Management.Automation.SwitchParameter</command:parameterValue>
-        </command:parameter>
-        <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
-          <maml:name>Path</maml:name>
-          <maml:description>
-            <maml:para>The path to the delimited file to import.</maml:para>
-          </maml:description>
-          <command:parameterValue required="true" variableLength="true">System.IO.FileInfo</command:parameterValue>
-        </command:parameter>
-        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
-          <maml:name>SkipValidation</maml:name>
-          <maml:description>
-            <maml:para>Indicates whether to skip data validation when importing data.</maml:para>
-          </maml:description>
-          <command:parameterValue required="false" variableLength="true">System.Management.Automation.SwitchParameter</command:parameterValue>
-        </command:parameter>
-        <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
-          <maml:name>SqlConnection</maml:name>
-          <maml:description>
-            <maml:para>An existing SQL connection to use for the operation.</maml:para>
-          </maml:description>
-          <command:parameterValue required="true" variableLength="true">Microsoft.Data.SqlClient.SqlConnection</command:parameterValue>
-        </command:parameter>
-        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
-          <maml:name>WhatIf</maml:name>
-          <maml:description>
-            <maml:para>Runs the command in a mode that only reports what would happen without performing the actions.</maml:para>
-          </maml:description>
-          <command:parameterValue required="false" variableLength="true">System.Management.Automation.SwitchParameter</command:parameterValue>
-        </command:parameter>
-      </command:syntaxItem>
-      <command:syntaxItem>
-        <maml:name>Import-SqlData
-</maml:name>
-        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
-          <maml:name>BatchSize</maml:name>
-          <maml:description>
-            <maml:para>The number of rows to include in each batch when performing the bulk copy operation.</maml:para>
-          </maml:description>
-          <command:parameterValue required="false" variableLength="true">System.Int32</command:parameterValue>
-        </command:parameter>
-        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
-          <maml:name>Confirm</maml:name>
-          <maml:description>
-            <maml:para>Prompts you for confirmation before running the cmdlet.</maml:para>
-          </maml:description>
-          <command:parameterValue required="false" variableLength="true">System.Management.Automation.SwitchParameter</command:parameterValue>
-        </command:parameter>
-        <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
+        <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="Database">
           <maml:name>DatabaseName</maml:name>
-          <maml:description>
-            <maml:para>The database name to connect to.</maml:para>
-          </maml:description>
-          <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
         </command:parameter>
-        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
-          <maml:name>Delimiter</maml:name>
-          <maml:description>
-            <maml:para>The delimiter character used in the delimited file.</maml:para>
-          </maml:description>
-          <command:parameterValue required="false" variableLength="true">System.Char</command:parameterValue>
-        </command:parameter>
-        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
           <maml:name>Encoding</maml:name>
-          <maml:description>
-            <maml:para>The file encoding of the delimited file.</maml:para>
-          </maml:description>
-          <command:parameterValue required="false" variableLength="true">Encoding</command:parameterValue>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">Encoding</command:parameterValue>
+          <dev:type>
+            <maml:name>Encoding</maml:name>
+          </dev:type>
         </command:parameter>
-        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
+          <maml:name>Delimiter</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">char</command:parameterValue>
+          <dev:type>
+            <maml:name>System.Char</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
           <maml:name>IgnoreQuotes</maml:name>
-          <maml:description>
-            <maml:para>Indicates whether to ignore quotes in the delimited file.</maml:para>
-          </maml:description>
-          <command:parameterValue required="false" variableLength="true">System.Management.Automation.SwitchParameter</command:parameterValue>
+          <maml:description />
+          <dev:type>
+            <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+          </dev:type>
         </command:parameter>
-        <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
-          <maml:name>Path</maml:name>
-          <maml:description>
-            <maml:para>The path to the delimited file to import.</maml:para>
-          </maml:description>
-          <command:parameterValue required="true" variableLength="true">System.IO.FileInfo</command:parameterValue>
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
+          <maml:name>SkipValidation</maml:name>
+          <maml:description />
+          <dev:type>
+            <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+          </dev:type>
         </command:parameter>
-        <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
-          <maml:name>ServerInstance</maml:name>
-          <maml:description>
-            <maml:para>The SQL Server instance to connect to.</maml:para>
-          </maml:description>
-          <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
-        </command:parameter>
-        <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
-          <maml:name>TableName</maml:name>
-          <maml:description>
-            <maml:para>The name of the target table to import data into.</maml:para>
-          </maml:description>
-          <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
-        </command:parameter>
-        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
           <maml:name>WhatIf</maml:name>
-          <maml:description>
-            <maml:para>Runs the command in a mode that only reports what would happen without performing the actions.</maml:para>
-          </maml:description>
-          <command:parameterValue required="false" variableLength="true">System.Management.Automation.SwitchParameter</command:parameterValue>
+          <maml:description />
+          <dev:type>
+            <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
+          <maml:name>Confirm</maml:name>
+          <maml:description />
+          <dev:type>
+            <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+          </dev:type>
         </command:parameter>
       </command:syntaxItem>
       <command:syntaxItem>
         <maml:name>Import-SqlData
 </maml:name>
-        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
-          <maml:name>BatchSize</maml:name>
-          <maml:description>
-            <maml:para>The number of rows to include in each batch when performing the bulk copy operation.</maml:para>
-          </maml:description>
-          <command:parameterValue required="false" variableLength="true">System.Int32</command:parameterValue>
+        <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
+          <maml:name>DataTemplateName</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
         </command:parameter>
-        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
-          <maml:name>Confirm</maml:name>
-          <maml:description>
-            <maml:para>Prompts you for confirmation before running the cmdlet.</maml:para>
-          </maml:description>
-          <command:parameterValue required="false" variableLength="true">System.Management.Automation.SwitchParameter</command:parameterValue>
-        </command:parameter>
-        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
-          <maml:name>Delimiter</maml:name>
-          <maml:description>
-            <maml:para>The delimiter character used in the delimited file.</maml:para>
-          </maml:description>
-          <command:parameterValue required="false" variableLength="true">System.Char</command:parameterValue>
-        </command:parameter>
-        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
-          <maml:name>Encoding</maml:name>
-          <maml:description>
-            <maml:para>The file encoding of the delimited file.</maml:para>
-          </maml:description>
-          <command:parameterValue required="false" variableLength="true">Encoding</command:parameterValue>
-        </command:parameter>
-        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
-          <maml:name>IgnoreQuotes</maml:name>
-          <maml:description>
-            <maml:para>Indicates whether to ignore quotes in the delimited file.</maml:para>
-          </maml:description>
-          <command:parameterValue required="false" variableLength="true">System.Management.Automation.SwitchParameter</command:parameterValue>
-        </command:parameter>
-        <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
+        <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
           <maml:name>Path</maml:name>
-          <maml:description>
-            <maml:para>The path to the delimited file to import.</maml:para>
-          </maml:description>
-          <command:parameterValue required="true" variableLength="true">System.IO.FileInfo</command:parameterValue>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">FileInfo</command:parameterValue>
+          <dev:type>
+            <maml:name>System.IO.FileInfo</maml:name>
+          </dev:type>
         </command:parameter>
-        <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
+        <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
           <maml:name>SqlConnection</maml:name>
-          <maml:description>
-            <maml:para>An existing SQL connection to use for the operation.</maml:para>
-          </maml:description>
-          <command:parameterValue required="true" variableLength="true">Microsoft.Data.SqlClient.SqlConnection</command:parameterValue>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">SqlConnection</command:parameterValue>
+          <dev:type>
+            <maml:name>Microsoft.Data.SqlClient.SqlConnection</maml:name>
+          </dev:type>
         </command:parameter>
-        <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
-          <maml:name>TableName</maml:name>
-          <maml:description>
-            <maml:para>The name of the target table to import data into.</maml:para>
-          </maml:description>
-          <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
+          <maml:name>Encoding</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">Encoding</command:parameterValue>
+          <dev:type>
+            <maml:name>Encoding</maml:name>
+          </dev:type>
         </command:parameter>
-        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
+          <maml:name>Delimiter</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">char</command:parameterValue>
+          <dev:type>
+            <maml:name>System.Char</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
+          <maml:name>IgnoreQuotes</maml:name>
+          <maml:description />
+          <dev:type>
+            <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
+          <maml:name>SkipValidation</maml:name>
+          <maml:description />
+          <dev:type>
+            <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
           <maml:name>WhatIf</maml:name>
-          <maml:description>
-            <maml:para>Runs the command in a mode that only reports what would happen without performing the actions.</maml:para>
-          </maml:description>
-          <command:parameterValue required="false" variableLength="true">System.Management.Automation.SwitchParameter</command:parameterValue>
+          <maml:description />
+          <dev:type>
+            <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
+          <maml:name>Confirm</maml:name>
+          <maml:description />
+          <dev:type>
+            <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+          </dev:type>
+        </command:parameter>
+      </command:syntaxItem>
+      <command:syntaxItem>
+        <maml:name>Import-SqlData
+</maml:name>
+        <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
+          <maml:name>Path</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">FileInfo</command:parameterValue>
+          <dev:type>
+            <maml:name>System.IO.FileInfo</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="SqlServer">
+          <maml:name>ServerInstance</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="Database">
+          <maml:name>DatabaseName</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
+          <maml:name>TableName</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
+          <maml:name>Encoding</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">Encoding</command:parameterValue>
+          <dev:type>
+            <maml:name>Encoding</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
+          <maml:name>Delimiter</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">char</command:parameterValue>
+          <dev:type>
+            <maml:name>System.Char</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
+          <maml:name>IgnoreQuotes</maml:name>
+          <maml:description />
+          <dev:type>
+            <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
+          <maml:name>BatchSize</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">int</command:parameterValue>
+          <dev:type>
+            <maml:name>System.Int32</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
+          <maml:name>WhatIf</maml:name>
+          <maml:description />
+          <dev:type>
+            <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
+          <maml:name>Confirm</maml:name>
+          <maml:description />
+          <dev:type>
+            <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+          </dev:type>
+        </command:parameter>
+      </command:syntaxItem>
+      <command:syntaxItem>
+        <maml:name>Import-SqlData
+</maml:name>
+        <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
+          <maml:name>Path</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">FileInfo</command:parameterValue>
+          <dev:type>
+            <maml:name>System.IO.FileInfo</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
+          <maml:name>SqlConnection</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">SqlConnection</command:parameterValue>
+          <dev:type>
+            <maml:name>Microsoft.Data.SqlClient.SqlConnection</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
+          <maml:name>TableName</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
+          <maml:name>Encoding</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">Encoding</command:parameterValue>
+          <dev:type>
+            <maml:name>Encoding</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
+          <maml:name>Delimiter</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">char</command:parameterValue>
+          <dev:type>
+            <maml:name>System.Char</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
+          <maml:name>IgnoreQuotes</maml:name>
+          <maml:description />
+          <dev:type>
+            <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
+          <maml:name>BatchSize</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">int</command:parameterValue>
+          <dev:type>
+            <maml:name>System.Int32</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
+          <maml:name>WhatIf</maml:name>
+          <maml:description />
+          <dev:type>
+            <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
+          <maml:name>Confirm</maml:name>
+          <maml:description />
+          <dev:type>
+            <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+          </dev:type>
         </command:parameter>
       </command:syntaxItem>
     </command:syntax>
@@ -794,21 +959,29 @@ Export-SqlData -DataTemplateName 'DetailedSqlDataExport' -SqlConnection $SqlConn
         <maml:description>
           <maml:para>The number of rows to include in each batch when performing the bulk copy operation.</maml:para>
         </maml:description>
-        <command:parameterValue required="false" variableLength="true">System.Int32</command:parameterValue>
+        <command:parameterValue required="true" variableLength="true">System.Int32</command:parameterValue>
+        <dev:type>
+          <maml:name>System.Int32</maml:name>
+        </dev:type>
       </command:parameter>
-      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="cf">
         <maml:name>Confirm</maml:name>
         <maml:description>
           <maml:para>Prompts you for confirmation before running the cmdlet.</maml:para>
         </maml:description>
-        <command:parameterValue required="false" variableLength="true">System.Management.Automation.SwitchParameter</command:parameterValue>
+        <dev:type>
+          <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+        </dev:type>
       </command:parameter>
-      <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
+      <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="Database">
         <maml:name>DatabaseName</maml:name>
         <maml:description>
           <maml:para>The database name to connect to.</maml:para>
         </maml:description>
         <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
       </command:parameter>
       <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
         <maml:name>DataTemplateName</maml:name>
@@ -816,27 +989,38 @@ Export-SqlData -DataTemplateName 'DetailedSqlDataExport' -SqlConnection $SqlConn
           <maml:para>The name of the configuration template to use for the import operation.</maml:para>
         </maml:description>
         <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
       </command:parameter>
       <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
         <maml:name>Delimiter</maml:name>
         <maml:description>
           <maml:para>The delimiter character used in the delimited file.</maml:para>
         </maml:description>
-        <command:parameterValue required="false" variableLength="true">System.Char</command:parameterValue>
+        <command:parameterValue required="true" variableLength="true">System.Char</command:parameterValue>
+        <dev:type>
+          <maml:name>System.Char</maml:name>
+        </dev:type>
       </command:parameter>
       <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
         <maml:name>Encoding</maml:name>
         <maml:description>
           <maml:para>The file encoding of the delimited file.</maml:para>
         </maml:description>
-        <command:parameterValue required="false" variableLength="true">Encoding</command:parameterValue>
+        <command:parameterValue required="true" variableLength="true">Encoding</command:parameterValue>
+        <dev:type>
+          <maml:name>Encoding</maml:name>
+        </dev:type>
       </command:parameter>
       <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
         <maml:name>IgnoreQuotes</maml:name>
         <maml:description>
           <maml:para>Indicates whether to ignore quotes in the delimited file.</maml:para>
         </maml:description>
-        <command:parameterValue required="false" variableLength="true">System.Management.Automation.SwitchParameter</command:parameterValue>
+        <dev:type>
+          <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+        </dev:type>
       </command:parameter>
       <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
         <maml:name>Path</maml:name>
@@ -844,20 +1028,28 @@ Export-SqlData -DataTemplateName 'DetailedSqlDataExport' -SqlConnection $SqlConn
           <maml:para>The path to the delimited file to import.</maml:para>
         </maml:description>
         <command:parameterValue required="true" variableLength="true">System.IO.FileInfo</command:parameterValue>
+        <dev:type>
+          <maml:name>System.IO.FileInfo</maml:name>
+        </dev:type>
       </command:parameter>
-      <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
+      <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="SqlServer">
         <maml:name>ServerInstance</maml:name>
         <maml:description>
           <maml:para>The SQL Server instance to connect to.</maml:para>
         </maml:description>
         <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
       </command:parameter>
       <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
         <maml:name>SkipValidation</maml:name>
         <maml:description>
           <maml:para>Indicates whether to skip data validation when importing data.</maml:para>
         </maml:description>
-        <command:parameterValue required="false" variableLength="true">System.Management.Automation.SwitchParameter</command:parameterValue>
+        <dev:type>
+          <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+        </dev:type>
       </command:parameter>
       <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
         <maml:name>SqlConnection</maml:name>
@@ -865,6 +1057,9 @@ Export-SqlData -DataTemplateName 'DetailedSqlDataExport' -SqlConnection $SqlConn
           <maml:para>An existing SQL connection to use for the operation.</maml:para>
         </maml:description>
         <command:parameterValue required="true" variableLength="true">Microsoft.Data.SqlClient.SqlConnection</command:parameterValue>
+        <dev:type>
+          <maml:name>Microsoft.Data.SqlClient.SqlConnection</maml:name>
+        </dev:type>
       </command:parameter>
       <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
         <maml:name>TableName</maml:name>
@@ -872,20 +1067,25 @@ Export-SqlData -DataTemplateName 'DetailedSqlDataExport' -SqlConnection $SqlConn
           <maml:para>The name of the target table to import data into.</maml:para>
         </maml:description>
         <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
       </command:parameter>
-      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="wi">
         <maml:name>WhatIf</maml:name>
         <maml:description>
           <maml:para>Runs the command in a mode that only reports what would happen without performing the actions.</maml:para>
         </maml:description>
-        <command:parameterValue required="false" variableLength="true">System.Management.Automation.SwitchParameter</command:parameterValue>
+        <dev:type>
+          <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+        </dev:type>
       </command:parameter>
     </command:parameters>
     <command:inputTypes />
     <command:returnValues>
       <command:returnValue>
         <dev:type>
-          <dev:name>SqlClient.DataSetResult</dev:name>
+          <maml:name>SqlClient.DataSetResult</maml:name>
         </dev:type>
         <maml:description>
           <maml:para />
@@ -940,7 +1140,7 @@ Import-SqlData -Path 'C:\Data\ImportFile.csv' -SqlConnection $SqlConnection -Tab
     <command:relatedLinks>
       <maml:navigationLink>
         <maml:linkText>Online Version</maml:linkText>
-        <command:uri>https://github.com/netsec4u/SqlDataTools/blob/main/docs/Import-SqlData.md</command:uri>
+        <maml:uri>https://github.com/netsec4u/SqlDataTools/blob/main/docs/Import-SqlData.md</maml:uri>
       </maml:navigationLink>
     </command:relatedLinks>
   </command:command>
@@ -960,156 +1160,169 @@ Import-SqlData -Path 'C:\Data\ImportFile.csv' -SqlConnection $SqlConnection -Tab
       <command:syntaxItem>
         <maml:name>Merge-SqlData
 </maml:name>
-        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
-          <maml:name>BatchSize</maml:name>
-          <maml:description>
-            <maml:para>The number of rows to process in each batch during the import operation.</maml:para>
-          </maml:description>
-          <command:parameterValue required="false" variableLength="true">System.Int32</command:parameterValue>
-        </command:parameter>
-        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
-          <maml:name>Confirm</maml:name>
-          <maml:description>
-            <maml:para>Prompts you for confirmation before running the cmdlet.</maml:para>
-          </maml:description>
-          <command:parameterValue required="false" variableLength="true">System.Management.Automation.SwitchParameter</command:parameterValue>
-        </command:parameter>
-        <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
-          <maml:name>DatabaseName</maml:name>
-          <maml:description>
-            <maml:para>The name of the database to import data into.</maml:para>
-          </maml:description>
-          <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
-        </command:parameter>
-        <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
+        <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
           <maml:name>DataTemplateName</maml:name>
-          <maml:description>
-            <maml:para>The name of the data template to use for the import operation.</maml:para>
-          </maml:description>
-          <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
         </command:parameter>
-        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
-          <maml:name>Delimiter</maml:name>
-          <maml:description>
-            <maml:para>The delimiter used in the delimited file.</maml:para>
-          </maml:description>
-          <command:parameterValue required="false" variableLength="true">System.Char</command:parameterValue>
-        </command:parameter>
-        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
-          <maml:name>Encoding</maml:name>
-          <maml:description>
-            <maml:para>The encoding of the delimited file.</maml:para>
-          </maml:description>
-          <command:parameterValue required="false" variableLength="true">Encoding</command:parameterValue>
-        </command:parameter>
-        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
-          <maml:name>IgnoreQuotes</maml:name>
-          <maml:description>
-            <maml:para>Indicates whether to ignore quotes in the delimited file.</maml:para>
-          </maml:description>
-          <command:parameterValue required="false" variableLength="true">System.Management.Automation.SwitchParameter</command:parameterValue>
-        </command:parameter>
-        <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
+        <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
           <maml:name>Path</maml:name>
-          <maml:description>
-            <maml:para>The path to the delimited file to import.</maml:para>
-          </maml:description>
-          <command:parameterValue required="true" variableLength="true">System.IO.FileInfo</command:parameterValue>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">FileInfo</command:parameterValue>
+          <dev:type>
+            <maml:name>System.IO.FileInfo</maml:name>
+          </dev:type>
         </command:parameter>
-        <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
+        <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="SqlServer">
           <maml:name>ServerInstance</maml:name>
-          <maml:description>
-            <maml:para>The SQL Server instance to connect to.</maml:para>
-          </maml:description>
-          <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
         </command:parameter>
-        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
+        <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="Database">
+          <maml:name>DatabaseName</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
+          <maml:name>Encoding</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">Encoding</command:parameterValue>
+          <dev:type>
+            <maml:name>Encoding</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
+          <maml:name>Delimiter</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">char</command:parameterValue>
+          <dev:type>
+            <maml:name>System.Char</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
+          <maml:name>IgnoreQuotes</maml:name>
+          <maml:description />
+          <dev:type>
+            <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
           <maml:name>SkipValidation</maml:name>
-          <maml:description>
-            <maml:para>Indicates whether to skip validation of the data before import.</maml:para>
-          </maml:description>
-          <command:parameterValue required="false" variableLength="true">System.Management.Automation.SwitchParameter</command:parameterValue>
+          <maml:description />
+          <dev:type>
+            <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+          </dev:type>
         </command:parameter>
-        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
+          <maml:name>BatchSize</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">int</command:parameterValue>
+          <dev:type>
+            <maml:name>System.Int32</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
           <maml:name>WhatIf</maml:name>
-          <maml:description>
-            <maml:para>Runs the command in a mode that only reports what would happen without performing the actions.</maml:para>
-          </maml:description>
-          <command:parameterValue required="false" variableLength="true">System.Management.Automation.SwitchParameter</command:parameterValue>
+          <maml:description />
+          <dev:type>
+            <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
+          <maml:name>Confirm</maml:name>
+          <maml:description />
+          <dev:type>
+            <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+          </dev:type>
         </command:parameter>
       </command:syntaxItem>
       <command:syntaxItem>
         <maml:name>Merge-SqlData
 </maml:name>
-        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
-          <maml:name>BatchSize</maml:name>
-          <maml:description>
-            <maml:para>The number of rows to process in each batch during the import operation.</maml:para>
-          </maml:description>
-          <command:parameterValue required="false" variableLength="true">System.Int32</command:parameterValue>
-        </command:parameter>
-        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
-          <maml:name>Confirm</maml:name>
-          <maml:description>
-            <maml:para>Prompts you for confirmation before running the cmdlet.</maml:para>
-          </maml:description>
-          <command:parameterValue required="false" variableLength="true">System.Management.Automation.SwitchParameter</command:parameterValue>
-        </command:parameter>
-        <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
+        <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
           <maml:name>DataTemplateName</maml:name>
-          <maml:description>
-            <maml:para>The name of the data template to use for the import operation.</maml:para>
-          </maml:description>
-          <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
         </command:parameter>
-        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
-          <maml:name>Delimiter</maml:name>
-          <maml:description>
-            <maml:para>The delimiter used in the delimited file.</maml:para>
-          </maml:description>
-          <command:parameterValue required="false" variableLength="true">System.Char</command:parameterValue>
-        </command:parameter>
-        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
-          <maml:name>Encoding</maml:name>
-          <maml:description>
-            <maml:para>The encoding of the delimited file.</maml:para>
-          </maml:description>
-          <command:parameterValue required="false" variableLength="true">Encoding</command:parameterValue>
-        </command:parameter>
-        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
-          <maml:name>IgnoreQuotes</maml:name>
-          <maml:description>
-            <maml:para>Indicates whether to ignore quotes in the delimited file.</maml:para>
-          </maml:description>
-          <command:parameterValue required="false" variableLength="true">System.Management.Automation.SwitchParameter</command:parameterValue>
-        </command:parameter>
-        <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
+        <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
           <maml:name>Path</maml:name>
-          <maml:description>
-            <maml:para>The path to the delimited file to import.</maml:para>
-          </maml:description>
-          <command:parameterValue required="true" variableLength="true">System.IO.FileInfo</command:parameterValue>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">FileInfo</command:parameterValue>
+          <dev:type>
+            <maml:name>System.IO.FileInfo</maml:name>
+          </dev:type>
         </command:parameter>
-        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
-          <maml:name>SkipValidation</maml:name>
-          <maml:description>
-            <maml:para>Indicates whether to skip validation of the data before import.</maml:para>
-          </maml:description>
-          <command:parameterValue required="false" variableLength="true">System.Management.Automation.SwitchParameter</command:parameterValue>
-        </command:parameter>
-        <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
+        <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
           <maml:name>SqlConnection</maml:name>
-          <maml:description>
-            <maml:para>An existing SQL connection to use for the import operation.</maml:para>
-          </maml:description>
-          <command:parameterValue required="true" variableLength="true">Microsoft.Data.SqlClient.SqlConnection</command:parameterValue>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">SqlConnection</command:parameterValue>
+          <dev:type>
+            <maml:name>Microsoft.Data.SqlClient.SqlConnection</maml:name>
+          </dev:type>
         </command:parameter>
-        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
+          <maml:name>Encoding</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">Encoding</command:parameterValue>
+          <dev:type>
+            <maml:name>Encoding</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
+          <maml:name>Delimiter</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">char</command:parameterValue>
+          <dev:type>
+            <maml:name>System.Char</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
+          <maml:name>IgnoreQuotes</maml:name>
+          <maml:description />
+          <dev:type>
+            <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
+          <maml:name>SkipValidation</maml:name>
+          <maml:description />
+          <dev:type>
+            <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
+          <maml:name>BatchSize</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">int</command:parameterValue>
+          <dev:type>
+            <maml:name>System.Int32</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
           <maml:name>WhatIf</maml:name>
-          <maml:description>
-            <maml:para>Runs the command in a mode that only reports what would happen without performing the actions.</maml:para>
-          </maml:description>
-          <command:parameterValue required="false" variableLength="true">System.Management.Automation.SwitchParameter</command:parameterValue>
+          <maml:description />
+          <dev:type>
+            <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
+          <maml:name>Confirm</maml:name>
+          <maml:description />
+          <dev:type>
+            <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+          </dev:type>
         </command:parameter>
       </command:syntaxItem>
     </command:syntax>
@@ -1119,21 +1332,29 @@ Import-SqlData -Path 'C:\Data\ImportFile.csv' -SqlConnection $SqlConnection -Tab
         <maml:description>
           <maml:para>The number of rows to process in each batch during the import operation.</maml:para>
         </maml:description>
-        <command:parameterValue required="false" variableLength="true">System.Int32</command:parameterValue>
+        <command:parameterValue required="true" variableLength="true">System.Int32</command:parameterValue>
+        <dev:type>
+          <maml:name>System.Int32</maml:name>
+        </dev:type>
       </command:parameter>
-      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="cf">
         <maml:name>Confirm</maml:name>
         <maml:description>
           <maml:para>Prompts you for confirmation before running the cmdlet.</maml:para>
         </maml:description>
-        <command:parameterValue required="false" variableLength="true">System.Management.Automation.SwitchParameter</command:parameterValue>
+        <dev:type>
+          <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+        </dev:type>
       </command:parameter>
-      <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
+      <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="Database">
         <maml:name>DatabaseName</maml:name>
         <maml:description>
           <maml:para>The name of the database to import data into.</maml:para>
         </maml:description>
         <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
       </command:parameter>
       <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
         <maml:name>DataTemplateName</maml:name>
@@ -1141,27 +1362,38 @@ Import-SqlData -Path 'C:\Data\ImportFile.csv' -SqlConnection $SqlConnection -Tab
           <maml:para>The name of the data template to use for the import operation.</maml:para>
         </maml:description>
         <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
       </command:parameter>
       <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
         <maml:name>Delimiter</maml:name>
         <maml:description>
           <maml:para>The delimiter used in the delimited file.</maml:para>
         </maml:description>
-        <command:parameterValue required="false" variableLength="true">System.Char</command:parameterValue>
+        <command:parameterValue required="true" variableLength="true">System.Char</command:parameterValue>
+        <dev:type>
+          <maml:name>System.Char</maml:name>
+        </dev:type>
       </command:parameter>
       <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
         <maml:name>Encoding</maml:name>
         <maml:description>
           <maml:para>The encoding of the delimited file.</maml:para>
         </maml:description>
-        <command:parameterValue required="false" variableLength="true">Encoding</command:parameterValue>
+        <command:parameterValue required="true" variableLength="true">Encoding</command:parameterValue>
+        <dev:type>
+          <maml:name>Encoding</maml:name>
+        </dev:type>
       </command:parameter>
       <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
         <maml:name>IgnoreQuotes</maml:name>
         <maml:description>
           <maml:para>Indicates whether to ignore quotes in the delimited file.</maml:para>
         </maml:description>
-        <command:parameterValue required="false" variableLength="true">System.Management.Automation.SwitchParameter</command:parameterValue>
+        <dev:type>
+          <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+        </dev:type>
       </command:parameter>
       <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
         <maml:name>Path</maml:name>
@@ -1169,20 +1401,28 @@ Import-SqlData -Path 'C:\Data\ImportFile.csv' -SqlConnection $SqlConnection -Tab
           <maml:para>The path to the delimited file to import.</maml:para>
         </maml:description>
         <command:parameterValue required="true" variableLength="true">System.IO.FileInfo</command:parameterValue>
+        <dev:type>
+          <maml:name>System.IO.FileInfo</maml:name>
+        </dev:type>
       </command:parameter>
-      <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
+      <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="SqlServer">
         <maml:name>ServerInstance</maml:name>
         <maml:description>
           <maml:para>The SQL Server instance to connect to.</maml:para>
         </maml:description>
         <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
       </command:parameter>
       <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
         <maml:name>SkipValidation</maml:name>
         <maml:description>
           <maml:para>Indicates whether to skip validation of the data before import.</maml:para>
         </maml:description>
-        <command:parameterValue required="false" variableLength="true">System.Management.Automation.SwitchParameter</command:parameterValue>
+        <dev:type>
+          <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+        </dev:type>
       </command:parameter>
       <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
         <maml:name>SqlConnection</maml:name>
@@ -1190,20 +1430,25 @@ Import-SqlData -Path 'C:\Data\ImportFile.csv' -SqlConnection $SqlConnection -Tab
           <maml:para>An existing SQL connection to use for the import operation.</maml:para>
         </maml:description>
         <command:parameterValue required="true" variableLength="true">Microsoft.Data.SqlClient.SqlConnection</command:parameterValue>
+        <dev:type>
+          <maml:name>Microsoft.Data.SqlClient.SqlConnection</maml:name>
+        </dev:type>
       </command:parameter>
-      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="wi">
         <maml:name>WhatIf</maml:name>
         <maml:description>
           <maml:para>Runs the command in a mode that only reports what would happen without performing the actions.</maml:para>
         </maml:description>
-        <command:parameterValue required="false" variableLength="true">System.Management.Automation.SwitchParameter</command:parameterValue>
+        <dev:type>
+          <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+        </dev:type>
       </command:parameter>
     </command:parameters>
     <command:inputTypes />
     <command:returnValues>
       <command:returnValue>
         <dev:type>
-          <dev:name>System.Void</dev:name>
+          <maml:name>System.Void</maml:name>
         </dev:type>
         <maml:description>
           <maml:para>No output.</maml:para>
@@ -1239,7 +1484,7 @@ Merge-SqlData -DataTemplateName 'ImportFromCsv' -Path 'C:\Data\ImportData.csv' -
     <command:relatedLinks>
       <maml:navigationLink>
         <maml:linkText>Online Version</maml:linkText>
-        <command:uri>https://github.com/netsec4u/SqlDataTools/blob/main/docs/Merge-SqlData.md</command:uri>
+        <maml:uri>https://github.com/netsec4u/SqlDataTools/blob/main/docs/Merge-SqlData.md</maml:uri>
       </maml:navigationLink>
     </command:relatedLinks>
   </command:command>
@@ -1260,46 +1505,51 @@ Merge-SqlData -DataTemplateName 'ImportFromCsv' -Path 'C:\Data\ImportData.csv' -
         <maml:name>Test-SqlData
 </maml:name>
         <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="0" aliases="none">
-          <maml:name>DataTemplateName</maml:name>
-          <maml:description>
-            <maml:para>The name of the import configuration template to use.</maml:para>
-          </maml:description>
-          <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
-        </command:parameter>
-        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
-          <maml:name>Delimiter</maml:name>
-          <maml:description>
-            <maml:para>The delimiter character of the delimited file to import.</maml:para>
-          </maml:description>
-          <command:parameterValue required="false" variableLength="true">System.Char</command:parameterValue>
-        </command:parameter>
-        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
-          <maml:name>Encoding</maml:name>
-          <maml:description>
-            <maml:para>The encoding of the delimited file to import.</maml:para>
-          </maml:description>
-          <command:parameterValue required="false" variableLength="true">Encoding</command:parameterValue>
-        </command:parameter>
-        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
-          <maml:name>IgnoreQuotes</maml:name>
-          <maml:description>
-            <maml:para>Indicates whether to ignore quotes in the delimited file to import.</maml:para>
-          </maml:description>
-          <command:parameterValue required="false" variableLength="true">System.Management.Automation.SwitchParameter</command:parameterValue>
-        </command:parameter>
-        <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="0" aliases="none">
           <maml:name>Mode</maml:name>
-          <maml:description>
-            <maml:para>The mode of the data template to get (Import, or Merge).</maml:para>
-          </maml:description>
-          <command:parameterValue required="true" variableLength="true">Mode</command:parameterValue>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">Mode</command:parameterValue>
+          <dev:type>
+            <maml:name>Mode</maml:name>
+          </dev:type>
         </command:parameter>
         <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="1" aliases="none">
+          <maml:name>DataTemplateName</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="2" aliases="none">
           <maml:name>Path</maml:name>
-          <maml:description>
-            <maml:para>The path to the delimited file to import.</maml:para>
-          </maml:description>
-          <command:parameterValue required="true" variableLength="true">System.IO.FileInfo</command:parameterValue>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">FileInfo</command:parameterValue>
+          <dev:type>
+            <maml:name>System.IO.FileInfo</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
+          <maml:name>Encoding</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">Encoding</command:parameterValue>
+          <dev:type>
+            <maml:name>Encoding</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
+          <maml:name>Delimiter</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">char</command:parameterValue>
+          <dev:type>
+            <maml:name>System.Char</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
+          <maml:name>IgnoreQuotes</maml:name>
+          <maml:description />
+          <dev:type>
+            <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+          </dev:type>
         </command:parameter>
       </command:syntaxItem>
     </command:syntax>
@@ -1310,27 +1560,38 @@ Merge-SqlData -DataTemplateName 'ImportFromCsv' -Path 'C:\Data\ImportData.csv' -
           <maml:para>The name of the import configuration template to use.</maml:para>
         </maml:description>
         <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
       </command:parameter>
       <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
         <maml:name>Delimiter</maml:name>
         <maml:description>
           <maml:para>The delimiter character of the delimited file to import.</maml:para>
         </maml:description>
-        <command:parameterValue required="false" variableLength="true">System.Char</command:parameterValue>
+        <command:parameterValue required="true" variableLength="true">System.Char</command:parameterValue>
+        <dev:type>
+          <maml:name>System.Char</maml:name>
+        </dev:type>
       </command:parameter>
       <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
         <maml:name>Encoding</maml:name>
         <maml:description>
           <maml:para>The encoding of the delimited file to import.</maml:para>
         </maml:description>
-        <command:parameterValue required="false" variableLength="true">Encoding</command:parameterValue>
+        <command:parameterValue required="true" variableLength="true">Encoding</command:parameterValue>
+        <dev:type>
+          <maml:name>Encoding</maml:name>
+        </dev:type>
       </command:parameter>
       <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
         <maml:name>IgnoreQuotes</maml:name>
         <maml:description>
           <maml:para>Indicates whether to ignore quotes in the delimited file to import.</maml:para>
         </maml:description>
-        <command:parameterValue required="false" variableLength="true">System.Management.Automation.SwitchParameter</command:parameterValue>
+        <dev:type>
+          <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+        </dev:type>
       </command:parameter>
       <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="0" aliases="none">
         <maml:name>Mode</maml:name>
@@ -1338,6 +1599,9 @@ Merge-SqlData -DataTemplateName 'ImportFromCsv' -Path 'C:\Data\ImportData.csv' -
           <maml:para>The mode of the data template to get (Import, or Merge).</maml:para>
         </maml:description>
         <command:parameterValue required="true" variableLength="true">Mode</command:parameterValue>
+        <dev:type>
+          <maml:name>Mode</maml:name>
+        </dev:type>
       </command:parameter>
       <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="1" aliases="none">
         <maml:name>Path</maml:name>
@@ -1345,13 +1609,16 @@ Merge-SqlData -DataTemplateName 'ImportFromCsv' -Path 'C:\Data\ImportData.csv' -
           <maml:para>The path to the delimited file to import.</maml:para>
         </maml:description>
         <command:parameterValue required="true" variableLength="true">System.IO.FileInfo</command:parameterValue>
+        <dev:type>
+          <maml:name>System.IO.FileInfo</maml:name>
+        </dev:type>
       </command:parameter>
     </command:parameters>
     <command:inputTypes />
     <command:returnValues>
       <command:returnValue>
         <dev:type>
-          <dev:name>System.Boolean</dev:name>
+          <maml:name>System.Boolean</maml:name>
         </dev:type>
         <maml:description>
           <maml:para />
@@ -1377,7 +1644,7 @@ Merge-SqlData -DataTemplateName 'ImportFromCsv' -Path 'C:\Data\ImportData.csv' -
     <command:relatedLinks>
       <maml:navigationLink>
         <maml:linkText>Online Version</maml:linkText>
-        <command:uri>https://github.com/netsec4u/SqlDataTools/blob/main/docs/Test-SqlData.md</command:uri>
+        <maml:uri>https://github.com/netsec4u/SqlDataTools/blob/main/docs/Test-SqlData.md</maml:uri>
       </maml:navigationLink>
     </command:relatedLinks>
   </command:command>
@@ -1397,19 +1664,20 @@ Merge-SqlData -DataTemplateName 'ImportFromCsv' -Path 'C:\Data\ImportData.csv' -
       <command:syntaxItem>
         <maml:name>Use-TemplateRepository
 </maml:name>
-        <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
+        <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
           <maml:name>DataTemplatePath</maml:name>
-          <maml:description>
-            <maml:para>The file path to the template repository to import.</maml:para>
-          </maml:description>
-          <command:parameterValue required="true" variableLength="true">System.IO.FileInfo</command:parameterValue>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">FileInfo</command:parameterValue>
+          <dev:type>
+            <maml:name>System.IO.FileInfo</maml:name>
+          </dev:type>
         </command:parameter>
-        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
           <maml:name>SkipSignatureValidation</maml:name>
-          <maml:description>
-            <maml:para>Skips the signature validation of the template repository file.</maml:para>
-          </maml:description>
-          <command:parameterValue required="false" variableLength="true">System.Management.Automation.SwitchParameter</command:parameterValue>
+          <maml:description />
+          <dev:type>
+            <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+          </dev:type>
         </command:parameter>
       </command:syntaxItem>
     </command:syntax>
@@ -1420,20 +1688,25 @@ Merge-SqlData -DataTemplateName 'ImportFromCsv' -Path 'C:\Data\ImportData.csv' -
           <maml:para>The file path to the template repository to import.</maml:para>
         </maml:description>
         <command:parameterValue required="true" variableLength="true">System.IO.FileInfo</command:parameterValue>
+        <dev:type>
+          <maml:name>System.IO.FileInfo</maml:name>
+        </dev:type>
       </command:parameter>
       <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
         <maml:name>SkipSignatureValidation</maml:name>
         <maml:description>
           <maml:para>Skips the signature validation of the template repository file.</maml:para>
         </maml:description>
-        <command:parameterValue required="false" variableLength="true">System.Management.Automation.SwitchParameter</command:parameterValue>
+        <dev:type>
+          <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+        </dev:type>
       </command:parameter>
     </command:parameters>
     <command:inputTypes />
     <command:returnValues>
       <command:returnValue>
         <dev:type>
-          <dev:name>System.Void</dev:name>
+          <maml:name>System.Void</maml:name>
         </dev:type>
         <maml:description>
           <maml:para>No output.</maml:para>
@@ -1459,7 +1732,7 @@ Merge-SqlData -DataTemplateName 'ImportFromCsv' -Path 'C:\Data\ImportData.csv' -
     <command:relatedLinks>
       <maml:navigationLink>
         <maml:linkText>Online Version</maml:linkText>
-        <command:uri>https://github.com/netsec4u/SqlDataTools/blob/main/docs/Use-TemplateRepository.md</command:uri>
+        <maml:uri>https://github.com/netsec4u/SqlDataTools/blob/main/docs/Use-TemplateRepository.md</maml:uri>
       </maml:navigationLink>
     </command:relatedLinks>
   </command:command>

@@ -493,6 +493,101 @@ Remove-Variable -Name TypeDefinition
 #EndRegion
 
 
+function ConvertTo-DataTable {
+	<#
+	.EXTERNALHELP
+	SqlDataTools-Help.xml
+	#>
+
+	[System.Diagnostics.DebuggerStepThrough()]
+
+	[CmdletBinding(
+		PositionalBinding = $false,
+		SupportsShouldProcess = $false,
+		ConfirmImpact = 'Low'
+	)]
+
+	[OutputType([System.Data.DataTable])]
+
+	param (
+		[Parameter(
+			Mandatory = $true,
+			Position = 0,
+			ValueFromPipeline = $true,
+			ValueFromPipelineByPropertyName = $true
+		)]
+		[PSObject]$InputObject
+	)
+
+	begin {
+		$DataTypes = @(
+			'System.Boolean',
+			'System.Byte[]',
+			'System.Byte',
+			'System.Char',
+			'System.Datetime',
+			'System.DateTimeOffset',
+			'System.Decimal',
+			'System.Double',
+			'System.Float',
+			'System.Guid',
+			'System.Int16',
+			'System.Int32',
+			'System.Int64',
+			'System.SByte',
+			'System.Single',
+			'System.String',
+			'System.UInt16',
+			'System.UInt32',
+			'System.UInt64'
+		)
+
+		$DataTable = [System.Data.DataTable]::New()
+	}
+
+	process {
+		foreach ($Object in $InputObject) {
+			try {
+				$DataRow = $DataTable.NewRow()
+
+				foreach ($Property in $Object.PSObject.Properties) {
+					try {
+						if (-not $DataTable.Columns.Contains($Property.Name)) {
+							if ($Property.TypeNameOfValue -in $DataTypes) {
+								$DataColumn = [System.Data.DataColumn]::New($Property.Name, $Property.TypeNameOfValue)
+							} else {
+								$DataColumn = [System.Data.DataColumn]::New($Property.Name, [System.String])
+							}
+
+							[void]$DataTable.Columns.Add($DataColumn)
+						}
+
+						if ($property.GetType().IsArray) {
+							$DataRow[$Property.Name] = $Property.Value = [string]::Join(',', $Property.Value)
+						} elseif ($null -eq $Property.Value) {
+							$DataRow[$Property.Name] = [System.DBNull]::Value
+						} else {
+							$DataRow[$Property.Name] = $Property.Value
+						}
+					}
+					catch {
+						Write-Warning -Message $_.Exception.Message
+					}
+				}
+
+				[void]$DataTable.Rows.Add($DataRow)
+			}
+			catch {
+				Write-Warning -Message $_.Exception.Message
+			}
+		}
+	}
+
+	end {
+		,$DataTable
+	}
+}
+
 function Export-SqlData {
 	<#
 	.EXTERNALHELP
@@ -1914,8 +2009,8 @@ function Use-TemplateRepository {
 # SIG # Begin signature block
 # MIInywYJKoZIhvcNAQcCoIInvDCCJ7gCAQExDzANBglghkgBZQMEAgEFADB5Bgor
 # BgEEAYI3AgEEoGswaTA0BgorBgEEAYI3AgEeMCYCAwEAAAQQH8w7YFlLCE63JNLG
-# KX7zUQIBAAIBAAIBAAIBAAIBADAxMA0GCWCGSAFlAwQCAQUABCDcEblfSYf0dU/0
-# qn5kuywlH0uwFkFwEpoovT2o0uZxOKCCINswggWNMIIEdaADAgECAhAOmxiO+dAt
+# KX7zUQIBAAIBAAIBAAIBAAIBADAxMA0GCWCGSAFlAwQCAQUABCDFLDukbtJykyCX
+# EDYwrYpc3kkXHcXIxII9USF4+xzAJKCCINswggWNMIIEdaADAgECAhAOmxiO+dAt
 # 5+/bUOIIQBhaMA0GCSqGSIb3DQEBDAUAMGUxCzAJBgNVBAYTAlVTMRUwEwYDVQQK
 # EwxEaWdpQ2VydCBJbmMxGTAXBgNVBAsTEHd3dy5kaWdpY2VydC5jb20xJDAiBgNV
 # BAMTG0RpZ2lDZXJ0IEFzc3VyZWQgSUQgUm9vdCBDQTAeFw0yMjA4MDEwMDAwMDBa
@@ -2095,34 +2190,34 @@ function Use-TemplateRepository {
 # Uy5BLjEkMCIGA1UEAxMbQ2VydHVtIENvZGUgU2lnbmluZyAyMDIxIENBAhBDuzRB
 # nypScc4/rofK9qMeMA0GCWCGSAFlAwQCAQUAoIGEMBgGCisGAQQBgjcCAQwxCjAI
 # oAKAAKECgAAwGQYJKoZIhvcNAQkDMQwGCisGAQQBgjcCAQQwHAYKKwYBBAGCNwIB
-# CzEOMAwGCisGAQQBgjcCARUwLwYJKoZIhvcNAQkEMSIEICIQnhKuAZI4bb9Panyl
-# G9zvk/Lzg0HFwkmOX3iUokKXMA0GCSqGSIb3DQEBAQUABIICAENnoIyRzcl6LZDF
-# +h2awA5COM5zcJv0Gr1jCisyAna5vJUriDFXbLJ1c2hd+Ie/zHhNbUcpJuaGXhBC
-# HTk91cHT5LPJW4fL8JA++OxtnvOJGiR+XSpfbn/8OfsKsokdVvrjsTmJDGK2zUMe
-# /skvfjAXJyrOLC+HR3WNucKjvpPQ9KNNbEEU1WF3B776GAxjHyjLc8kCyo5Dn5fu
-# gU3FEwfJ/UU0Hq5+bs4TtJmVNUI/aT7suIEfb0hShtksqa+nYL6EblQa55HpwGn8
-# iVbaGpWz4+YboNepGiOq8H7bJqDQkbMzz5bNVOfjpq/xPrpSUHQoSi2sX55QrMbC
-# TgN39PA5lhJMN1BaIIgCO4X8zP8Ru3v/W4IZ9wJrkSuTyBsYYW9hLHpPlDYTWDth
-# Ji2QSaohOnUWl7RNZBnXCYhlmpXJv4c2dxCQYb+/VxXpTx9TSCOV3SazXuuNnS2Y
-# zrOsoQ6W+FK9bkeGr4RQnYoG2evpWTDr2seor52wyUzNmEsZnXk0Y4GNTfAwhr33
-# f0pe2QlGzNznjAgrBhl86AGZ5pqakMhYNfDf5cT9l1o2p0Tpt8ciIX8LU20dCSpQ
-# Bw+O0mRUFRMa5EeMHphFnZ6n2PEd+Q1ibp8JzfJX0Vc762GFC+2NcvWDv9Zf6/GR
-# eupWdXH4gM3IYtbIr2NRE05ZrTkLoYIDJjCCAyIGCSqGSIb3DQEJBjGCAxMwggMP
+# CzEOMAwGCisGAQQBgjcCARUwLwYJKoZIhvcNAQkEMSIEIN00/43rgGzIhiha6moA
+# TJykFPwBNU6X4n6+uxDvqqf4MA0GCSqGSIb3DQEBAQUABIICAFHpIpKJvd2Xm4bQ
+# eZFfR6S0g9TfUZSbRzQULUViB61ozNFQh37AxhrmATPJQtayC6n2lgO0n3UOrT8q
+# t27eFyCRQftyKHh4GwMXoX6zRd4OkoG2TDVF0u5lV7S6DnHI0GL2yk60w7x7FrS+
+# QYFZ/130594anskGIQz4HnW3TYlYPOOLK+WL87rJggT8F5/5hJxMQ4XA4nenUufI
+# Vv223jnwKiEH3AMKSbsx8xHGGALsSw9/cS77tzVP9frAOHVIL/HFo/U9A1Gg+QF7
+# lbOEV2c3sJCgt7zyu0SjJ7xtO8pr05V1nIrjPWjxNJyHnX+Epf2/KghNJ7kztcyJ
+# UP53MYoGm7z2j7OcEN2FgoPE/FVP14zPl4epteLiBZnf0i7znSGopqpyzfg2ZNzX
+# bQ1NVkTcPZqVpyGmGsZoVUVvnIrSCWX5dGVNL82pmZAoNVwVfUXvtTDZXaGSELa2
+# dDboSaCVS9sbGlmPXzsdIpmI0qVgeqFL+WdATSZs/NtIOSQv1J0SAeE/aeeyWuYY
+# cPAPBJplI3MobAxi5Y4r4NJ5b4Ep2XXtd6W0GioLvPvXoGmN3/G2SwzLjLqnaeO3
+# DvsJF0LnTGljYLZxUp+Cs2PobFQC2CsVZgzq4zvcI5vZ45vf01BLWV2pO1L+hKxg
+# JRz3jGh/nLdLFnFdfjcYsQCdsLBeoYIDJjCCAyIGCSqGSIb3DQEJBjGCAxMwggMP
 # AgEBMH0waTELMAkGA1UEBhMCVVMxFzAVBgNVBAoTDkRpZ2lDZXJ0LCBJbmMuMUEw
 # PwYDVQQDEzhEaWdpQ2VydCBUcnVzdGVkIEc0IFRpbWVTdGFtcGluZyBSU0E0MDk2
 # IFNIQTI1NiAyMDI1IENBMQIQCE/cM09+RU7bww+P+ZIYNTANBglghkgBZQMEAgEF
 # AKBpMBgGCSqGSIb3DQEJAzELBgkqhkiG9w0BBwEwHAYJKoZIhvcNAQkFMQ8XDTI2
-# MDkxMzE5MzU1NFowLwYJKoZIhvcNAQkEMSIEIEwI9Du+vs9h6n6mPrgfGeeY9fWv
-# 5eGn4E8VDNn9msQtMA0GCSqGSIb3DQEBAQUABIICAHq25eLt2SGG9oehoU3AGGQI
-# 5uND4id3c9T6hwsabSyAm1HDPKkQdNYfXH/g58fViaxR7l+l2xop3Am458hi6zj6
-# GAf1rlqUtnycTEWYRzBpv0w2WzGkOPm2xu7PnWFmOqK5c+6+Lhd7h/E70yHiXMEz
-# 8j+axHPv76BK6BjSn2l9UqS2KZorS3c3hikEIR4AdOGANTos7U/CJhgxXhDsh8cF
-# ZIVZ7LMZm9JgYdI0OdRLB/lcRofPNcYfvgU14Z7eQZonr1dqgAsGFpvDuJggLtVj
-# 1WsDYxYHnQ/xf8ccvzyIZS2M74P+12WdvCupVGVW9q/Wg9qoWxql4RLqnpJd85qX
-# ngNgKtF2pAHWLGHzh82WJmeFRymSNTp1NIonSWD8IEuAY2WjWd9QMqZtWjZA/Joj
-# AFTFNasp9yyhIOg/IIWxnC/TQE0Eqo6uQoT9hISibOrVUr2e6872KyFAEe3+WVNy
-# EJX+CUB8mSKpTKHynjto/DatvLKTB7xAWy1DNnn4wM+RRhUF/YDmUr7ji9/HHFlG
-# Lb2A/D9P0gHN4FXxEAYqWlOmfpMEHqxk1azqNIVvF9AHGnIwUYegUs1UHTtauQd1
-# H8wD55vNB14CFH2wwnd1HzaNQrOfG7x9RvRBp0ME6I4qCMuhrziGfmedmulfKN1y
-# iAZ/NtMrrlVJTtDqDe9q
+# MDkyOTAxMTEzMlowLwYJKoZIhvcNAQkEMSIEIKkY4P4RwlbCGbAvGW/i7CCvQCMm
+# 3bSxWp2mH8NYyuTmMA0GCSqGSIb3DQEBAQUABIICAHjpR8Bt1GF/k/nHaUyT8tcY
+# CNt88b3K5q4yU3zclFeyNN+ZrW3S/PctL2SC9b1c6/AJlwA/73QPJGLdz7BkJsKK
+# sfg5SkMbFN/PY5pDP0F7FbdS7bFqE8jb3dllTUAsgV3YyTxU1KKFdi9RO2HVBn3/
+# Gr3dl7PKLhg3dmvAxIKaMow6f92wFErDpBa/bwSZAGzib++sWsZ/1PjgLzOF69J3
+# ADBv3whhS1RiFkFkngfCgiYl1/Mt5+H6AmStnuIXWhRSPWcKdG6v2XfgRadh/Ce0
+# UO8ZS4Bds0oXHMv7fy0FmN0U/qC40SPcB3te4+cSaY3vsxFKuU22Zsp3WNoViURd
+# STlODcB2VEWf997tySY5tyviTaChPZ9rGjKI5LikIxidWyLgNqjorA0MqFUdPWY4
+# 3mSwWefqfu3OmFmIhiUWr49YKn0ZIZ1zNz/boWhtfzeAXnIm1JBU3TY6mc7tKeBr
+# j6lLnJj+BsYo3qwSk6/Zuv669r98nVJ02GB7AehLkGRWr5A58QqgRu4FN2k1qGee
+# TmqNfY9UoeKWns/n/QgoPuYadAzb5t8KDsv/5cZsw0/ENeCWJsPfJX9ULxIx3Mwq
+# hp5eqbvUG4+g9Rzv2Txz5PxtOdptXGuBtORKiEAY79XIimrUSMwRaoiGvQiPYn5T
+# +ByPRlVmtdFXjy2tDw2U
 # SIG # End signature block
