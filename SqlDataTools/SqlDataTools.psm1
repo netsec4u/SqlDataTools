@@ -370,7 +370,7 @@ class TextFieldParser {
 				'DifferenceObject' = $RequiredColumnNames
 			}
 
-			$MissingProperties = (Compare-Object @ComparObjectParameters).where({$_.SideIndicator -eq "=>"})
+			$MissingProperties = (Compare-Object @ComparObjectParameters).where({$_.SideIndicator -eq '=>'})
 
 			if ($MissingProperties.Count -gt 0) {
 				throw [System.Management.Automation.ErrorRecord]::New(
@@ -1169,7 +1169,7 @@ function Import-SqlData {
 					$DataTable.PrimaryKey = $KeyColumns
 				}
 				catch {
-					$ErrorMessage = [string]::Format("These columns do not have unique values in table {0}: {1}", $DataSetTableName, [string]::Join(', ', $KeyColumns.ColumnName))
+					$ErrorMessage = [string]::Format('These columns do not have unique values in table {0}: {1}', $DataSetTableName, [string]::Join(', ', $KeyColumns.ColumnName))
 
 					throw [System.Management.Automation.ErrorRecord]::New(
 						[Exception]::New($ErrorMessage),
@@ -1289,7 +1289,7 @@ function Import-SqlData {
 
 							$SqlClientBulkCopyParameters.Add('DataTable', $DataSet.Tables[$DataSetTableName])
 
-							if ($PSCmdlet.ShouldProcess($DatabaseName, "Bulk copy")) {
+							if ($PSCmdlet.ShouldProcess($DatabaseName, 'Bulk copy')) {
 								Invoke-SqlClientBulkCopy @SqlClientBulkCopyParameters
 							}
 
@@ -1535,7 +1535,7 @@ function Merge-SqlData {
 				$DataSet.Tables[$DataSetTableName].PrimaryKey = $KeyColumns
 			}
 			catch {
-				$ErrorMessage = [string]::Format("These columns do not have unique values in table {0}: {1}", $DataSetTableName, [string]::Join(', ', $KeyColumns.ColumnName))
+				$ErrorMessage = [string]::Format('These columns do not have unique values in table {0}: {1}', $DataSetTableName, [string]::Join(', ', $KeyColumns.ColumnName))
 
 				throw [System.Management.Automation.ErrorRecord]::New(
 					[Exception]::New($ErrorMessage),
@@ -2009,8 +2009,8 @@ function Use-TemplateRepository {
 # SIG # Begin signature block
 # MIInywYJKoZIhvcNAQcCoIInvDCCJ7gCAQExDzANBglghkgBZQMEAgEFADB5Bgor
 # BgEEAYI3AgEEoGswaTA0BgorBgEEAYI3AgEeMCYCAwEAAAQQH8w7YFlLCE63JNLG
-# KX7zUQIBAAIBAAIBAAIBAAIBADAxMA0GCWCGSAFlAwQCAQUABCDFLDukbtJykyCX
-# EDYwrYpc3kkXHcXIxII9USF4+xzAJKCCINswggWNMIIEdaADAgECAhAOmxiO+dAt
+# KX7zUQIBAAIBAAIBAAIBAAIBADAxMA0GCWCGSAFlAwQCAQUABCAe7MiqknrG4QmC
+# PHy64KmgUOiGzFFYzoOzuf+UGhWWrKCCINswggWNMIIEdaADAgECAhAOmxiO+dAt
 # 5+/bUOIIQBhaMA0GCSqGSIb3DQEBDAUAMGUxCzAJBgNVBAYTAlVTMRUwEwYDVQQK
 # EwxEaWdpQ2VydCBJbmMxGTAXBgNVBAsTEHd3dy5kaWdpY2VydC5jb20xJDAiBgNV
 # BAMTG0RpZ2lDZXJ0IEFzc3VyZWQgSUQgUm9vdCBDQTAeFw0yMjA4MDEwMDAwMDBa
@@ -2190,34 +2190,34 @@ function Use-TemplateRepository {
 # Uy5BLjEkMCIGA1UEAxMbQ2VydHVtIENvZGUgU2lnbmluZyAyMDIxIENBAhBDuzRB
 # nypScc4/rofK9qMeMA0GCWCGSAFlAwQCAQUAoIGEMBgGCisGAQQBgjcCAQwxCjAI
 # oAKAAKECgAAwGQYJKoZIhvcNAQkDMQwGCisGAQQBgjcCAQQwHAYKKwYBBAGCNwIB
-# CzEOMAwGCisGAQQBgjcCARUwLwYJKoZIhvcNAQkEMSIEIN00/43rgGzIhiha6moA
-# TJykFPwBNU6X4n6+uxDvqqf4MA0GCSqGSIb3DQEBAQUABIICAFHpIpKJvd2Xm4bQ
-# eZFfR6S0g9TfUZSbRzQULUViB61ozNFQh37AxhrmATPJQtayC6n2lgO0n3UOrT8q
-# t27eFyCRQftyKHh4GwMXoX6zRd4OkoG2TDVF0u5lV7S6DnHI0GL2yk60w7x7FrS+
-# QYFZ/130594anskGIQz4HnW3TYlYPOOLK+WL87rJggT8F5/5hJxMQ4XA4nenUufI
-# Vv223jnwKiEH3AMKSbsx8xHGGALsSw9/cS77tzVP9frAOHVIL/HFo/U9A1Gg+QF7
-# lbOEV2c3sJCgt7zyu0SjJ7xtO8pr05V1nIrjPWjxNJyHnX+Epf2/KghNJ7kztcyJ
-# UP53MYoGm7z2j7OcEN2FgoPE/FVP14zPl4epteLiBZnf0i7znSGopqpyzfg2ZNzX
-# bQ1NVkTcPZqVpyGmGsZoVUVvnIrSCWX5dGVNL82pmZAoNVwVfUXvtTDZXaGSELa2
-# dDboSaCVS9sbGlmPXzsdIpmI0qVgeqFL+WdATSZs/NtIOSQv1J0SAeE/aeeyWuYY
-# cPAPBJplI3MobAxi5Y4r4NJ5b4Ep2XXtd6W0GioLvPvXoGmN3/G2SwzLjLqnaeO3
-# DvsJF0LnTGljYLZxUp+Cs2PobFQC2CsVZgzq4zvcI5vZ45vf01BLWV2pO1L+hKxg
-# JRz3jGh/nLdLFnFdfjcYsQCdsLBeoYIDJjCCAyIGCSqGSIb3DQEJBjGCAxMwggMP
+# CzEOMAwGCisGAQQBgjcCARUwLwYJKoZIhvcNAQkEMSIEIFSDEZsX/LZxX66iH9pa
+# w6ImiGlu7Ot9S8oyhHGxGdWzMA0GCSqGSIb3DQEBAQUABIICAEGwKpWxoghKxVG0
+# BvgKoNoJLljWuPfcfwkaAnW34ZC5OrpRB84NBf3rcesSuFL8hFcz4pCas17qLCP3
+# FojTIn3shAOHDeYScex05cm1D0V0NhT3eBAIDMF6APzhzMtcCvzACuPxXu8hHQmT
+# Nh36NbROIm2o/99Jwl11ly8xAedec5k+0zc+nE9VpXKlXgssN9UI7iXfa46O6rli
+# zcTKbQlovOXY6o0JiURwoeL01UwEKySE/02z2RMCwfHVR8iv0fgSR8W5KvvEpB8Y
+# XMAtpHPDT2fwagVbhyDhcB3UczTHV7/QUtpLkpsMJQ7f1MO68lermXf6KjZUFLAT
+# zh2zh/Vwyg1ln3BfnvX1NnD6fEU6LTtGw7VXzzjk/LbkPBi8ijXL0Jr08tEheb8E
+# y6xPMiVxXk9zyHTyQwHVXv9hWSHB+1bov0provUuZOFov1LpsnA64JXu4plc/y00
+# Z/b3CsLIQvckE4Q7Iauqud8mx08JJFtYU5bsza0yY1DCr5zn30x0xnwRB1/CS47g
+# DxWsoc6YF0Lnwi8OC6cpxr800C4ou3cUWMP9F3tR4hnI+QiO8zS+Qphn5Kix4I+n
+# n5vy2eCNELxN8gOGgZJ+3IKNKgVqUjoCbz2PdWvUGA/flGg/TpY6e/5GmaZWfxIq
+# zt6Y5T8j7TZ8KL2FHaPgismmUbWKoYIDJjCCAyIGCSqGSIb3DQEJBjGCAxMwggMP
 # AgEBMH0waTELMAkGA1UEBhMCVVMxFzAVBgNVBAoTDkRpZ2lDZXJ0LCBJbmMuMUEw
 # PwYDVQQDEzhEaWdpQ2VydCBUcnVzdGVkIEc0IFRpbWVTdGFtcGluZyBSU0E0MDk2
 # IFNIQTI1NiAyMDI1IENBMQIQCE/cM09+RU7bww+P+ZIYNTANBglghkgBZQMEAgEF
 # AKBpMBgGCSqGSIb3DQEJAzELBgkqhkiG9w0BBwEwHAYJKoZIhvcNAQkFMQ8XDTI2
-# MDkyOTAxMTEzMlowLwYJKoZIhvcNAQkEMSIEIKkY4P4RwlbCGbAvGW/i7CCvQCMm
-# 3bSxWp2mH8NYyuTmMA0GCSqGSIb3DQEBAQUABIICAHjpR8Bt1GF/k/nHaUyT8tcY
-# CNt88b3K5q4yU3zclFeyNN+ZrW3S/PctL2SC9b1c6/AJlwA/73QPJGLdz7BkJsKK
-# sfg5SkMbFN/PY5pDP0F7FbdS7bFqE8jb3dllTUAsgV3YyTxU1KKFdi9RO2HVBn3/
-# Gr3dl7PKLhg3dmvAxIKaMow6f92wFErDpBa/bwSZAGzib++sWsZ/1PjgLzOF69J3
-# ADBv3whhS1RiFkFkngfCgiYl1/Mt5+H6AmStnuIXWhRSPWcKdG6v2XfgRadh/Ce0
-# UO8ZS4Bds0oXHMv7fy0FmN0U/qC40SPcB3te4+cSaY3vsxFKuU22Zsp3WNoViURd
-# STlODcB2VEWf997tySY5tyviTaChPZ9rGjKI5LikIxidWyLgNqjorA0MqFUdPWY4
-# 3mSwWefqfu3OmFmIhiUWr49YKn0ZIZ1zNz/boWhtfzeAXnIm1JBU3TY6mc7tKeBr
-# j6lLnJj+BsYo3qwSk6/Zuv669r98nVJ02GB7AehLkGRWr5A58QqgRu4FN2k1qGee
-# TmqNfY9UoeKWns/n/QgoPuYadAzb5t8KDsv/5cZsw0/ENeCWJsPfJX9ULxIx3Mwq
-# hp5eqbvUG4+g9Rzv2Txz5PxtOdptXGuBtORKiEAY79XIimrUSMwRaoiGvQiPYn5T
-# +ByPRlVmtdFXjy2tDw2U
+# MTAzMTE2MjYyMVowLwYJKoZIhvcNAQkEMSIEIGi+8A8u3sc9YD4bbw8raCzdEEH8
+# 48fcixX7xn9QXw/XMA0GCSqGSIb3DQEBAQUABIICACzRN/Rn7FZfR/ASjSWWHH5s
+# mqxB26zYFGSiimyTVC40Wy7GfDBzUrZSgeQIAsJ5u6dzWznSvD/L95tM9ILcCodT
+# J7Hds/bHzYBobSsYhcaWqvLtoG4aZSICfmyMEy/oj137DOnw7jW7pQv12co68uFY
+# 4Cri8QbwuKYL4/oUKnbdXFjMz/uz9SbUMJk2OzSeA7AIwj5bb9esZiDjfEpFG5IZ
+# Fjuh0sZNBF5L9PFEoGD5aat4eT9jWYUX/qxmjsC6hCXspGO52Jgo7qCem/uIs8hN
+# OP8Dt3VHuVg5qXPGO7MaXgXx2+zXIVCLmp1l5whWhBKnWQ/1TFju1q1SQcHXbIFy
+# 0n6a+UT5IdYFmrJpJPFsj6AtGAbRRTayMjOKJZj2GPLFYHfDBQ5+ljP8T9Iqs5CZ
+# hfTGNcT7mFb++tlSNL8BOimw1X7g5e75+VpJR71ZClqJr6248trH7La1xA9TK7/K
+# oDNNOzbar0MmsfcKvgmoq32zPDlA3zDWTYGy8+xz8ZLV4WC0M4VFjtKvQ5TMax/p
+# PBPwULWabwL31kunRRbOIhHIgw3Sd9WzurPwCCE28QwETwQ7Lx1uz8fdQSVxoyLi
+# 3d87jAX471ps4MOVqjlbcysez40lvaR+6mmaTQ4Od7LMKXNA/+alRh/PWwql1Ilz
+# hhtgR8hZgCHQANXkLRfW
 # SIG # End signature block
